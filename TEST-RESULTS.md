@@ -1,3 +1,13 @@
+# Verification — 2026-12-16
+
+## Chessmate 1.12.0 — piece sets and live opening names
+
+- Production build, 369 unit tests across 17 files, and 79 Edge scenarios passed. The full browser rerun includes keyboard promotion after cancellation, automatic play, the opening lab, interrupted analysis, practice, review, backup restoration, and offline reopen.
+- The opening tests cover all 3,865 local catalog positions, transpositions, last-match tracking, and separate White and Black explanations. Browser tests verify that replay and branching leave the live game intact, and hiding the tracker survives reopening.
+- The piece gallery check compares all six outlines across all ten sets and both color previews. All six complete looks were exercised. Separate 3D checks rendered all ten sets and tested clicks on each piece type and an empty square in both orientations (140 cases).
+- Checked the play layout at widths of 320, 390, 768, 1366, 1440, and 1920 pixels with no horizontal overflow. Captured the Orbital and Hearthside looks in the running Windows build. No remote requests were observed during the isolated opening or 3D comparison checks.
+- The local origin, storage name, engine, launcher scripts, and backup version remain unchanged. Hardware testing on an Apple Silicon Mac remains outstanding.
+
 # Verification — 2026-11-13
 
 ## Chessmate 1.11.2 — full release polish and regression pass

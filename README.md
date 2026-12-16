@@ -2,6 +2,16 @@
 
 Your free, local chess companion — a play on **checkmate**. Formerly LTW-Chess. The app, engine, lessons, and progress work without an internet connection after setup.
 
+## New in 1.12.0 — ten piece sets and live opening names
+
+Open **Style studio → Pieces** to compare all six pieces in each set. Switch the preview between White and Black. Galaxy pawns have tilted planetary rings, while Carved wood uses broad turned bases and visible grain. Each set has its own drawings for the flat board and sculpted forms for the table. In 3D, try **Player view** or **Overhead** to reset the camera to a familiar angle.
+
+**Style studio → Looks** applies a board, pieces, room, and lighting in one click. Try **Orbital** and **Hearthside** for the Galaxy and Carved wood sets. You can also mix pieces and boards independently, including the new Royal Delft, Cherry Blossom, and Jade Pavilion boards. Sound, motion, and your 2D or 3D view stay as you set them.
+
+In **Just play**, the opening card follows the moves without pausing the game. It identifies named positions using the offline catalog, shows White’s setup and Black’s response, and labels the most recent match when you move beyond it. If a side’s setup has no reliable separate name, the card can show the actual move instead. The three-character ECO code identifies the opening family.
+
+Open **What are both sides setting up?** to read the plans. **Explore replies here** lets you try alternatives, and **Replay this opening** follows the moves you actually played up to the last match. Use **Return to game** to continue. Switch **Customize help → Live opening names** off for a quieter board. This setting is independent of the coaching level.
+
 ## New in 1.11.2 — final polish and reliability pass
 
 Choosing a learning module now takes you straight to its exercises, with keyboard focus on the heading. Tablet lesson cards use two columns, and the mobile Style studio keeps its close button visible. Searching for a different opening clears the previous preview. New-game, imported-game color, and promotion dialogs support keyboard focus, Tab wrapping, and Escape to cancel.

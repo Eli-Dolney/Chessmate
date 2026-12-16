@@ -1,0 +1,132 @@
+/* Palette and tile art are bundled with the app. */
+.app-shell[data-skin=royal] {
+  --border:#b4c9ed38; --ink:#edf4ff; --soft:#bdcfea; --subtle:#9aafd3;
+  --surface:#122755ed; --surface-strong:#193261; --accent:#f0d094; --accent-ink:#192342;
+  --glow:#4475cc; --hint-color:#ffe1a4;
+  background:radial-gradient(ellipse at 36% 18%,#213f7866,transparent 62%),#091733
+}
+.app-shell[data-skin=sakura] {
+  --border:#efbcb936; --ink:#fff0ef; --soft:#e9c4cc; --subtle:#c899a7;
+  --surface:#361e2cea; --surface-strong:#472735; --accent:#ffb4bd; --accent-ink:#381526;
+  --glow:#c65876; --hint-color:#ffd285;
+  background:radial-gradient(ellipse at 32% 15%,#6f2a52a1,transparent 62%),#20131f
+}
+.app-shell[data-skin=jade] {
+  --border:#a4d5b63d; --ink:#f1f6e5; --soft:#bcd4c4; --subtle:#9ab8a7;
+  --surface:#102f29df; --surface-strong:#153b31; --accent:#e6d59c; --accent-ink:#163027;
+  --glow:#46b680; --hint-color:#ffda8b;
+  background:radial-gradient(ellipse at 32% 15%,#1b634388,transparent 62%),#0b201f
+}
+.app-shell[data-skin=royal],.scene-royal {
+  --square-light:linear-gradient(158deg,#e4ebff,#a5bfde);
+  --square-dark:linear-gradient(145deg,#39599a,#193970);
+  --scene-bg:linear-gradient(126deg,#325796,#102045)
+}
+.app-shell[data-skin=sakura],.scene-sakura {
+  --square-light:linear-gradient(148deg,#fbddd0,#d8a6a7);
+  --square-dark:linear-gradient(155deg,#974565,#642b47);
+  --scene-bg:radial-gradient(ellipse at 20% 20%,#a9496d,#37162c)
+}
+.app-shell[data-skin=jade],.scene-jade {
+  --square-light:linear-gradient(145deg,#abc5ac,#d2e4c7 59%,#b0cdbc);
+  --square-dark:linear-gradient(135deg,#286c55,#155244 68%,#29795f);
+  --scene-bg:linear-gradient(140deg,#407657,#103b31)
+}
+:is(.scene-royal,.scene-sakura,.scene-jade) {background:var(--scene-bg)}
+:is(.scene-royal,.scene-sakura,.scene-jade) .mini-light {background:var(--square-light)}
+:is(.scene-royal,.scene-sakura,.scene-jade) .mini-dark {background:var(--square-dark)}
+.app-shell:is([data-skin=royal],[data-skin=sakura],[data-skin=jade])::before {opacity:0}
+.app-shell:is([data-skin=royal],[data-skin=sakura],[data-skin=jade]) .board-wrap {
+  border-radius:12px; border:2px solid color-mix(in srgb,var(--accent) 65%,#1c1515);
+  background:linear-gradient(125deg,var(--surface-strong),#0e111ae6,var(--surface-strong));padding:7px
+}
+.app-shell:is([data-skin=royal],[data-skin=sakura],[data-skin=jade]) .board-surface {border-radius:4px}
+.app-shell:is([data-skin=royal],[data-skin=sakura],[data-skin=jade]) .square.light :is(.rank,.file),
+.app-shell[data-material]:not([data-material=palette]) .square.light :is(.rank,.file) {color:#13253be0}
+.app-shell[data-skin=royal] {--ornament:url('/materials/delft.svg') center/100% no-repeat;--tile-opacity:.64}
+.app-shell[data-skin=sakura] {--ornament:url('/materials/blossom.svg') center/100% no-repeat;--tile-opacity:.25}
+.app-shell[data-skin=jade] {--ornament:url('/materials/marble-veins.svg') center/185% no-repeat;--tile-opacity:.34}
+.app-shell[data-skin=walnut] {--ornament:url('/materials/grain.svg') center/410% 160%;--tile-opacity:.58}
+.app-shell[data-skin=walnut],.scene-walnut {--square-light:linear-gradient(170deg,#ebc892,#cc9a67);--square-dark:linear-gradient(172deg,#774830,#60321c)}
+.app-shell[data-material=wood] {
+  --room-tile-light:linear-gradient(177deg,#dfba84,#f0cf9d 35%,#dbac77);
+  --room-tile-dark:linear-gradient(173deg,#673519,#804723 55%,#5e3019);
+  --ornament:url('/materials/grain.svg') center/410% 160%;--tile-opacity:.74
+}
+.app-shell:is([data-material=palette],[data-material=wood]) .chessboard .square::before,
+.app-shell :is(.studio-live-board[data-material=palette],.studio-live-board[data-material=wood]) > span::before {
+  content:''; position:absolute; inset:0; pointer-events:none; background:var(--ornament,none); opacity:var(--tile-opacity,0)
+}
+.app-shell:is([data-skin=sakura],[data-skin=royal])[data-material=palette] .chessboard .square.light::before {filter:brightness(.45);opacity:.20}
+.app-shell .chessboard .square:is([data-file=b],[data-file=f],[data-file=d])::before {background-position:77% 88%}
+.app-shell .chessboard .square:is([data-rank="4"],[data-rank="7"],[data-rank="2"])::before {transform:scaleX(-1)}
+.app-shell .chessboard .square:is([data-rank="1"],[data-rank="6"])::before {transform:rotate(180deg)}
+.app-shell .board-surface .chessboard .square.light:hover:not(.selected):not(.in-check),
+.app-shell .board-surface .chessboard .square.dark:hover:not(.selected):not(.in-check) {filter:brightness(1.12)}
+.app-shell[data-material]:not([data-material=palette]) .board-surface .square.light:not(.selected):not(.in-check),
+.app-shell .studio-live-board[data-material]:not([data-material=palette]) > .mini-light {background:var(--room-tile-light)}
+.app-shell[data-material]:not([data-material=palette]) .board-surface .square.dark:not(.selected):not(.in-check),
+.app-shell .studio-live-board[data-material]:not([data-material=palette]) > .mini-dark {background:var(--room-tile-dark)}
+.app-shell .studio-live-board>span {position:relative}
+.app-shell .studio-live-board .piece {position:relative}
+.app-shell .studio-live-board[data-material=palette] {background:linear-gradient(130deg,#623f84,#24365d 53%,#205375)}
+.app-shell .scene-aurora .studio-live-board[data-material=palette] {background:linear-gradient(130deg,#2e6158,#164655)}
+.app-shell .scene-obsidian .studio-live-board[data-material=palette] {background:#303549}
+.app-shell .style-studio .studio-heading {align-items:center}
+.app-shell .style-studio .studio-heading .eyebrow {margin-bottom:6px}
+.studio-catalog {min-width:0;display:flex;flex-direction:column;gap:14px}
+.style-jump {display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:0 0 10px}
+.app-shell .style-jump button {font-size:12px;padding:7px 12px;border:0;border-radius:7px;font-weight:600;background:transparent;color:var(--soft)}
+.app-shell .style-jump button:hover:not(:disabled),.app-shell .style-jump button:focus-visible {color:var(--accent);background:var(--surface-strong)}
+.studio-picker .studio-section-heading {align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.studio-picker .studio-section-heading h3 {font-size:23px;outline:none}
+.studio-picker .studio-section-heading p {font-size:12px;line-height:1.5}
+.room-studio .studio-catalog .studio-picker {max-height:min(570px,calc(100dvh - 260px));scrollbar-gutter:stable}
+.app-shell .collection-gallery {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell .collection-gallery button {border-radius:12px; padding:5px; text-align:left; min-width:0}
+.collection-gallery strong {display:block; font-size:13px; margin:9px 6px 5px}
+.collection-gallery .look-scene {position:relative;display:flex;isolation:isolate;align-items:flex-end;justify-content:center;overflow:hidden;height:clamp(74px,9.5vh,114px);border-radius:8px;padding-bottom:6px}
+.look-floor {position:absolute;bottom:-42%;width:135%;height:107%;transform:perspective(125px) rotateX(59deg) rotateZ(-12deg);background:repeating-conic-gradient(#acb5df88 0 25%,#24194688 0 50%) 0 0/52px 52px}
+.look-scene .piece {width:46%;height:90%;position:relative;filter:drop-shadow(0 4px 3px #06081370)}
+.look-scene .piece+.piece {margin-left:-10%;height:78%}
+.look-scene.scene-walnut {background:url('/materials/grain.svg') center/cover,linear-gradient(140deg,#905831,#351a0d)}
+.scene-walnut .look-floor {background:repeating-conic-gradient(#e2b477 0 25%,#623820 0 50%) 0 0/52px 52px}
+.look-scene.scene-nebula {background:radial-gradient(ellipse at 64% 24%,#6847ac88,transparent),radial-gradient(ellipse at 20% 100%,#256798,#101332)}
+.scene-sakura .look-floor {background:repeating-conic-gradient(#ecb3a3 0 25%,#70284a 0 50%) 0 0/52px 52px}
+.scene-jade .look-floor {background:repeating-conic-gradient(#bbd5be 0 25%,#175443 0 50%) 0 0/52px 52px}
+.scene-royal .look-floor {background:repeating-conic-gradient(#deecff 0 25%,#213c84 0 50%) 0 0/52px 52px}
+.app-shell .collection-gallery button[aria-pressed=true],.app-shell .style-studio .army-gallery .chosen {border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gallery-color {display:flex;align-items:center;gap:4px}
+.app-shell .gallery-color button {font-size:12px;padding:6px 12px}
+.app-shell .gallery-color button[aria-pressed=true] {background:var(--accent);color:var(--accent-ink)}
+.app-shell .style-studio .army-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-shell .army-gallery button {display:block;min-width:0;padding:6px 6px 12px; text-align:left; text-transform:none; border-radius:12px}
+.app-shell .army-gallery .army-row {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:1px;padding:5px 4px;border-radius:7px;height:auto;min-height:48px;background:linear-gradient(118deg,#41465b,#222942)}
+.app-shell .army-gallery .army-row[data-color=b] {background:linear-gradient(118deg,#ebe3d2,#b6c1d3)}
+.app-shell .army-gallery .army-row .piece {width:100%;height:auto}
+.army-gallery strong,.app-shell .army-gallery small {margin:7px 6px 0;display:block}
+.army-gallery strong {font-size:13px}
+.app-shell .army-gallery small {font-size:11px;line-height:1.35;margin-top:4px}
+.app-shell .style-studio .style-card > strong {font-size:12px}
+.app-shell .style-studio .style-card > small {font-size:11px}
+.app-shell .style-studio .room-preview .preview-note {font-size:12px;margin:14px 0}
+.app-shell .style-studio .room-preview .preview-caption p {margin-bottom:12px}
+.app-shell .room-preview .room-preview-switch button:not([aria-pressed=true]),.app-shell .room-preview > button {background:#101a31ab;color:#fbfaff;border-color:#fff3}
+@media(min-width:601px) and (max-width:960px){
+  .app-shell .collection-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-shell .style-studio .army-gallery {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .room-studio .studio-catalog {width:100%;gap:12px}
+ .room-studio .studio-catalog .studio-picker {max-height:none;overflow:visible;padding:0;scrollbar-gutter:auto}
+ .app-shell .style-studio .army-gallery {grid-template-columns:minmax(0,1fr)}
+ .app-shell .style-jump {gap:4px}
+ .app-shell .style-jump button {padding:7px;font-size:12px;background:var(--surface-strong)}
+ .app-shell .collection-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .room-studio .studio-picker > section {scroll-margin-top:12px}
+ .app-shell .studio-preview .preview-caption h3 {font-size:21px;margin-top:6px}
+ .app-shell .studio-preview {padding:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-shell .board-surface .square:hover .piece-drag[draggable=true]:not(.piece-moving) {transform:none}
+}

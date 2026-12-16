@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-export type BoardStyle='nebula'|'aurora'|'obsidian'|'classic'|'ember'|'ocean'|'walnut'|'neon';
+export type BoardStyle='nebula'|'aurora'|'obsidian'|'classic'|'ember'|'ocean'|'walnut'|'neon'|'royal'|'sakura'|'jade';
 export type PieceStyle='galaxy'|'crystal'|'classic'|'porcelain'|'gilded'|'neon'|'wood'|'frosted'|'metal'|'future';
 export interface RoomSettings {environment:'studio'|'study'|'space'|'rain'|'tournament';material:'palette'|'smoked'|'marble'|'wood'|'crystal';lightColor:string;brightness:number;shadows:boolean;effects:boolean;ambient:'off'|'rain'|'fire'|'space';volume:number}
 export const defaultRoom:RoomSettings={environment:'studio',material:'palette',lightColor:'#ffe6c2',brightness:1,shadows:true,effects:true,ambient:'off',volume:.12};
@@ -15,9 +15,12 @@ export const presets:{id:BoardStyle;name:string;subtitle:string;pieces:PieceStyl
  {id:'ocean',name:'Deep Sea',subtitle:'Sapphire glass & pale sea foam',pieces:'porcelain'},
  {id:'walnut',name:'Walnut',subtitle:'Warm wood grain & brass details',pieces:'gilded'},
  {id:'neon',name:'Neon',subtitle:'Electric cyan & midnight violet',pieces:'neon'},
+ {id:'royal',name:'Royal Delft',subtitle:'Cobalt tiles & pale china',pieces:'porcelain'},
+ {id:'sakura',name:'Cherry Blossom',subtitle:'Rose lacquer & plum',pieces:'gilded'},
+ {id:'jade',name:'Jade Pavilion',subtitle:'Polished jade & celadon',pieces:'wood'},
  {id:'classic',name:'Classic',subtitle:'Warm ivory & a familiar green board',pieces:'classic'}
 ];
-export const pieceStyles:{id:PieceStyle;name:string;description:string}[]=[{id:'galaxy',name:'Galaxy',description:'Starlit violet & ice'},{id:'crystal',name:'Crystal',description:'Faceted glass'},{id:'porcelain',name:'Porcelain',description:'Ivory & ink • sculpted forms'},{id:'gilded',name:'Gilded',description:'Brushed gold & dark bronze'},{id:'neon',name:'Neon',description:'Cyan & magenta outlines'},{id:'classic',name:'Classic',description:'Traditional ivory & green'},{id:'wood',name:'Carved wood',description:'Maple & dark walnut'},{id:'frosted',name:'Frosted glass',description:'Icy white & deep blue'},{id:'metal',name:'Metallic',description:'Silver & brushed copper'},{id:'future',name:'Futuristic',description:'Angular forms & luminous accents'}];
+export const pieceStyles:{id:PieceStyle;name:string;description:string}[]=[{id:'galaxy',name:'Galaxy',description:'Planet rings & celestial crowns'},{id:'wood',name:'Carved wood',description:'Turned maple & carved walnut'},{id:'crystal',name:'Crystal',description:'Cut gems & prism towers'},{id:'porcelain',name:'Porcelain',description:'Flared porcelain & blue enamel'},{id:'gilded',name:'Gilded',description:'Regal crowns & stepped gold'},{id:'neon',name:'Neon',description:'Open forms & neon tubing'},{id:'classic',name:'Classic',description:'Traditional Staunton shapes'},{id:'frosted',name:'Frosted glass',description:'Soft curves & sculpted ice'},{id:'metal',name:'Metallic',description:'Machined silver & copper'},{id:'future',name:'Futuristic',description:'Geometric forms & lit seams'}];
 export function normalizeAppearance(value:unknown):Appearance{
  if(value===undefined)return {...defaultAppearance};
  if(!value||typeof value!=='object')throw new Error('Invalid appearance settings.');

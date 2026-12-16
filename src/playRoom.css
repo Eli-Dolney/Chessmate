@@ -1,0 +1,202 @@
+/* Play keeps the board, turn, and opening visible together. */
+.app-shell[data-skin=classic] {
+  --surface:#fffef8; --surface-strong:#eef0e5; --ink:#243b34; --soft:#526651;
+  --accent:#29543e; --accent-ink:#fffefa; --subtle:#66775e; --glow:#608a70;
+}
+.app-shell .ui-icon {display:block; flex:none; width:1.25rem; height:1.25rem}
+.app-shell .sidebar nav button > span {display:grid; place-items:center}
+.app-shell .sidebar nav button {min-height:46px}
+.app-shell .sidebar-bottom .text-button {background:none; padding:8px 0}
+.app-shell .sidebar-bottom p {margin:4px 0 10px}
+.app-shell .sidebar .brand {padding-bottom:36px}
+.app-shell main[data-page=play] {padding-top:clamp(16px,2.7vh,32px)}
+.app-shell main[data-page=play] > header {align-items:center; margin-bottom:18px; gap:14px}
+.app-shell main[data-page=play] h1 {font-size:clamp(27px,2.3vw,40px); line-height:1.12}
+.app-shell .header-tools {flex-direction:row; align-items:center; gap:10px}
+.header-tools .offline-badge {display:none}
+.app-shell .header-tools .style-launcher,.app-shell .header-tools .new-game {
+  display:inline-flex; align-items:center; min-height:44px; gap:10px; padding:9px 15px;
+  font-size:13px; border-radius:11px; font-weight:600
+}
+.app-shell .header-tools .style-launcher small {display:none}
+.app-shell .style-launcher .style-launcher-icon {color:var(--accent)}
+.app-shell .style-launcher > span:nth-child(2) {display:inline; font-size:13px; margin:0}
+.app-shell .coaching-controls {
+  display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; padding:10px 15px;
+  margin-bottom:20px; border-radius:14px; background:color-mix(in srgb,var(--surface) 82%,transparent)
+}
+.coaching-controls .coaching-controls-heading,.coaching-controls .coaching-customize,.coaching-controls .coaching-mode-summary {margin:0}
+.coaching-controls .coaching-controls-heading strong {font-size:13px}
+.coaching-controls .coaching-mode-summary {color:var(--soft); font-size:12px}
+.coaching-controls .coaching-presets {gap:4px; padding:3px; border-radius:10px; background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.app-shell .coaching-presets button,.app-shell .board-view-switch button {background:transparent; color:var(--soft); padding:8px 13px; border-radius:8px; font-size:13px; border:0}
+.app-shell .coaching-presets button[aria-pressed=true],.app-shell .board-view-switch button[aria-pressed=true],
+.app-shell .room-preview-switch button[aria-pressed=true] {color:var(--accent-ink); font-weight:600; background:var(--accent)}
+.coaching-controls .coaching-customize {margin-left:auto; border:0; padding:0}
+.coaching-customize summary {color:var(--accent); width:fit-content; padding:6px 1px; font-weight:500}
+.coaching-controls .coaching-customize[open] {flex-basis:100%; border-top:1px solid var(--border); padding:8px 0}
+.coaching-controls .coaching-customize[open] summary {margin-left:auto}
+.coaching-controls .coaching-exploration-note {flex-basis:100%; order:4; margin:2px 0; color:var(--soft)}
+.app-shell .play-layout {gap:clamp(18px,2vw,36px)}
+.app-shell .coach-column {gap:14px}
+.app-shell .coach-column > * {min-width:0; margin-bottom:0; border-radius:16px}
+.app-shell .coach-column .assistance-card > details > summary {padding:12px 18px}
+.app-shell .coach-column .section-title {padding:14px 18px}
+.coach-column .section-title .ui-icon,.app-shell .coach-actions .ui-icon {color:var(--accent); width:19px; height:19px}
+.app-shell .coach-card .coach-actions button {display:flex; align-items:center; gap:10px; min-height:50px; border-radius:10px; font-size:12px; color:var(--ink)}
+.app-shell .coach-content {padding:18px 20px 16px}
+.app-shell .coach-content p {margin:8px 0 6px; color:var(--soft); line-height:1.58}
+.app-shell .coach-content h3 {margin-top:10px}
+.app-shell .coach-content .wide {min-height:40px}
+.app-shell .coach-column .move-list {scrollbar-width:thin; scrollbar-color:var(--border) transparent}
+.app-shell .move-pair button[aria-current=step] {background:color-mix(in srgb,var(--accent) 17%,transparent);color:var(--accent);font-weight:700}
+.app-shell .move-head {position:sticky; top:0; background:var(--surface-strong); border-radius:6px; font-size:10px; padding:7px 9px; margin:6px 0}
+.app-shell .move-pair button {font-size:14px}
+.app-shell .moves-card .empty-moves {padding:18px 0}
+.app-shell .moves-card .export-link {font-size:12px}
+.board-head {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:9px; margin-bottom:12px}
+.board-head .player-row {padding:0; flex:auto}
+.board-head .board-view-switch {gap:3px; padding:3px; margin:0; border-radius:10px}
+.app-shell .board-head .board-view-switch button {font-size:12px; padding:8px 11px}
+.app-shell .board-head .turn-pill {font-weight:600; font-size:12px; margin-right:5px; padding:6px 10px; white-space:nowrap}
+.app-shell .player-row .avatar {width:40px; height:40px}
+.app-shell .player-row strong {font-size:14px}
+.app-shell .player-row > div > span {font-size:12px}
+.app-shell .player-row.bottom {padding:12px 0}
+.app-shell .player-row .try-moves {display:inline-flex;align-items:center;gap:9px;margin-left:auto;font-size:13px;color:var(--accent);font-weight:600}
+.board-section .board-toolbar {padding:8px 0 0}
+.board-section .board-toolbar button:last-child:not(:nth-child(2)) {margin-left:auto}
+.app-shell .board-section .engine-status {margin:6px 3px 0;font-size:11px}
+.app-shell .board-interactive .annotation-tools {padding-top:8px}
+.app-shell .board-interactive .annotation-tools button {font-size:11px}
+.app-shell .board-interactive .board-insight {font-size:12px; min-height:23px; padding:4px 2px 0}
+.app-shell .board-surface .square :is(.rank,.file) {font-size:clamp(9px,.74vw,13px); font-weight:600; opacity:.9}
+.app-shell .board-surface .square:focus-visible {outline:3px solid var(--hint-color);outline-offset:-4px;z-index:5}
+.app-shell .board-surface .square:hover .piece-drag[draggable=true]:not(.piece-moving) {transform:translateY(-2%)}
+.app-shell .board-surface .piece-drag {transition:transform 120ms ease}
+.app-shell .board-surface .square.selected .piece-drag:not(.piece-moving) {transform:translateY(-4%) scale(1.06)}
+.app-shell .board-surface .square.last:not(.selected):not(.hint-source):not(.marked):not(.in-check)::after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:color-mix(in srgb,var(--hint-color) 14%,transparent);
+  border:2px solid color-mix(in srgb,var(--hint-color) 62%,transparent)
+}
+.app-shell .board-surface .target:not(.capture) {outline:1px solid #14203c42}
+.app-shell .board-surface .target.capture {width:96%;height:96%;border-width:4px}
+.app-shell .board-surface .rank,.app-shell .board-surface .file {user-select:none}
+.app-shell .board-surface .square {backdrop-filter:none}
+.app-shell .live-opening {
+  --sky:color-mix(in srgb,var(--glow) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent); grid-column:1/-1;
+  background:radial-gradient(ellipse at 100% 0%,var(--sky),transparent 76%),var(--surface);
+  box-shadow:inset 0 1px 0 #ffffff0c; overflow:hidden
+}
+.opening-now {padding:17px 20px}
+.opening-kicker {display:flex; align-items:center; gap:8px; font-size:10px; font-weight:650; text-transform:uppercase; letter-spacing:1.65px; color:var(--accent)}
+.opening-kicker abbr {margin-left:auto; border:1px solid var(--border);background:var(--surface-strong); border-radius:6px; padding:3px 7px; text-decoration:none; letter-spacing:1px; font:600 12px Consolas,monospace; color:var(--ink)}
+.opening-signal {width:7px; height:7px; border-radius:100%; background:var(--hint-color); box-shadow:0 0 0 4px color-mix(in srgb,var(--hint-color) 10%,transparent)}
+.earlier-match {text-transform:none;letter-spacing:0; font-size:11px; font-weight:500; color:var(--soft)}
+.opening-now h2 {font:400 clamp(21px,1.8vw,29px)/1.15 Georgia,serif; letter-spacing:-.4px; margin-top:9px; text-wrap:balance; overflow-wrap:anywhere}
+.opening-now p {margin:6px 0 0;line-height:1.45;color:var(--soft);font-size:13px}
+.opening-sides {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:15px}
+.opening-sides > div {display:flex; gap:10px; align-items:center; min-width:0}
+.opening-sides > div+div {border-left:1px solid var(--border);padding-left:15px}
+.opening-emblem {width:34px; height:36px; flex:none}
+.opening-sides small,.opening-sides strong {display:block;overflow-wrap:anywhere}
+.opening-sides small {font-size:11px;color:var(--soft);margin-bottom:3px}
+.opening-sides strong {font-size:13px; line-height:1.35;font-weight:600}
+.app-shell .live-opening .plan-disclosure {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent);background:transparent;border:0;border-top:1px solid var(--border);font-size:12px; font-weight:600; text-align:left; width:100%; padding:8px 20px; border-radius:0}
+.plan-disclosure span {font-size:18px;line-height:1.3}
+.opening-plans {padding:0 20px 16px; color:var(--soft); font-size:13px}
+.opening-plans b {color:var(--ink); margin-right:8px}
+.opening-plans p {margin:5px 0 10px;max-width:85ch}
+.opening-plans .match-context {font-size:12px}
+.opening-actions {display:flex; gap:8px; flex-wrap:wrap}
+.opening-actions button {font-size:12px}
+.coach-column:has(.coach-card) .live-opening {order:-2}
+.app-shell .coach-column > .opening-lab {order:-1}
+.play-layout[data-exploring=false] .coach-column:has(.line-coach-card) .coach-card {order:-1}
+@media(min-width:1151px) {
+  .app-shell .play-layout {grid-template-columns:minmax(0,clamp(460px,min(53vw,calc(100dvh - 260px)),990px)) minmax(355px,1fr)}
+  .app-shell .play-layout[data-exploring=true] {grid-template-columns:minmax(0,1.15fr) minmax(390px,1fr)}
+  .app-shell .play-layout[data-quiet=true][data-exploring=false] .move-list {max-height:clamp(215px,45dvh,620px)}
+}
+@media(min-width:1850px) {
+  .app-shell .play-layout[data-exploring=true] {grid-template-columns:minmax(0,min(42vw,980px)) minmax(0,1fr)}
+  .app-shell .play-layout .coach-column > :is(.opening-lab,.line-coach-card,.assistance-card,.coach-card,.moves-card,.live-opening) {grid-row:auto}
+  .app-shell .coach-column > :is(.opening-lab,.line-coach-card,.assistance-card,.live-opening) {grid-column:1/-1}
+  .app-shell .coach-column > .coach-card {grid-column:1}
+  .app-shell .coach-column > .moves-card {grid-column:2}
+  .app-shell .coach-column:not(:has(.coach-card)) > .moves-card {grid-column:1/-1}
+  .app-shell .play-layout[data-exploring=false] .coach-column:has(.line-coach-card) .moves-card {order:-1}
+}
+@media(max-width:1150px) {
+ .app-shell .coaching-controls {gap:6px 12px}
+ .app-shell .coaching-controls-heading,.app-shell .coaching-mode-summary {display:none}
+ .opening-sides {gap:9px}
+ .opening-sides > div {gap:6px}
+ .opening-sides > div+div {padding-left:10px}
+ .opening-emblem {width:26px; height:30px}
+ .opening-now {padding:15px}
+ .app-shell .board-head .board-view-switch button {font-size:11px}
+}
+@media(min-width:681px) and (max-width:960px) {
+ .app-shell .play-layout {gap:14px}
+ .app-shell .board-head .board-view-switch {width:100%}
+ .app-shell .board-head .board-view-switch button {flex:1}
+ .opening-sides {grid-template-columns:1fr}
+ .opening-sides>div+div {border:0;padding:0}
+ .app-shell .coach-card .coach-actions {grid-template-columns:1fr}
+ .app-shell .coach-actions button {min-height:38px}
+ .app-shell .coaching-controls {padding:8px}
+ .coaching-presets button {font-size:12px}
+}
+@media(max-width:680px) {
+ .app-shell .sidebar .brand {padding-bottom:0}
+ .app-shell .sidebar nav button {padding:8px 13px; min-height:40px}
+ .app-shell .sidebar {padding:7px 14px}
+ .app-shell main[data-page=play] {padding:12px}
+ .app-shell main[data-page=play] > header {margin:0 0 10px;gap:10px;flex-wrap:nowrap}
+ .app-shell main[data-page=play] h1 {font-size:21px; letter-spacing:-.6px}
+ .app-shell .header-tools {width:auto; gap:6px; align-self:center}
+ .app-shell .header-tools .new-game,.app-shell .header-tools .style-launcher {padding:7px 10px;min-height:36px;gap:4px;font-size:12px}
+ .app-shell .header-tools .style-launcher > span:nth-child(2) {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .app-shell .header-tools .ui-icon {width:17px;height:17px}
+ .app-shell .coaching-controls {padding:6px; margin:0 0 12px;gap:5px}
+ .coaching-customize summary {font-size:11px; padding:3px}
+ .app-shell .coaching-presets {width:100%;gap:2px}
+ .app-shell .coaching-presets button {font-size:12px; flex:auto; padding:9px 5px}
+ .app-shell .play-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .app-shell .coach-column {display:contents}
+ .app-shell .coach-column > .live-opening {order:-3}
+ .app-shell .board-section {order:-2}
+ .app-shell .coach-column .coach-card {order:0}
+ .app-shell .coaching-exploration-note {font-size:11px;margin:0 4px}
+ .app-shell .player-row .avatar {width:32px;height:32px}
+ .app-shell .player-row strong {font-size:12px}
+ .app-shell .player-row > div > span,.app-shell .board-head .turn-pill {font-size:11px}
+ .board-head {margin-bottom:8px;gap:6px}
+ .board-head .player-row {gap:7px}
+ .app-shell .board-head .board-view-switch button {padding:7px 9px}
+ .opening-now {padding:11px 14px}
+ .opening-now h2 {font-size:19px; margin-top:5px}
+ .opening-kicker {font-size:9px}
+ .opening-sides {margin-top:9px;gap:8px}
+ .opening-sides strong {font-size:12px}
+ .opening-emblem {width:24px; height:28px}
+ .app-shell .live-opening .plan-disclosure {padding:5px 14px}
+ .opening-plans {padding:0 14px 12px}
+ .app-shell .coach-column .section-title {padding:12px 15px}
+ .app-shell .coach-card .coach-actions button {font-size:11px; padding:9px}
+ .annotation-tools>span {display:none}
+ .app-shell .board-insight {font-size:11px}
+ .app-shell .board-surface .rank {left:3px;top:2px}
+ .app-shell .board-surface .file {right:3px;bottom:1px}
+}
+@media(max-width:540px) {
+ .app-shell .board-head .board-view-switch button span {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .app-shell .board-head .board-view-switch button {font-size:12px;padding:8px}
+ .app-shell .board-head .turn-pill {margin-right:0;padding:5px 7px}
+}
+@media(max-width:390px) {
+ .app-shell .header-tools .new-game .ui-icon,.opening-emblem {display:none}
+}

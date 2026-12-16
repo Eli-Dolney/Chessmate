@@ -7,11 +7,22 @@ let loaded:Promise<OpeningEntry[]>|undefined;
 export function loadOpenings(){return loaded??=import('./data/openings.json').then(m=>m.default);}
 export function useOpenings(enabled=true){const [rows,setRows]=useState<OpeningEntry[]>([]),[error,setError]=useState('');useEffect(()=>{if(!enabled)return;let alive=true;loadOpenings().then(r=>{if(alive)setRows(r);}).catch(()=>{if(alive)setError('Opening catalog could not load. Reload the app to retry.');});return()=>{alive=false;};},[enabled]);return {rows,error};}
 const indexes=new WeakMap<OpeningEntry[],Map<string,OpeningEntry[]>>();
-export function recognizeOpening(rows:OpeningEntry[],position:PositionHistory){
+/** Count the actual half-moves since a match, even when the reference took a different route. */
+export function lastOpeningMatch(rows:OpeningEntry[],position:PositionHistory){
+ if(!rows.length)return {entry:undefined,exact:false,pliesSinceMatch:null};
  let index=indexes.get(rows);if(!index){index=new Map();for(const row of rows){const key=positionKey(row.fen);index.set(key,[...(index.get(key)??[]),row]);}indexes.set(rows,index);}
- const c=new Chess(position.initialFen);let found=index.get(positionKey(c.fen()))?.[0],exact=!!found;
- for(const m of position.moves){uciMove(c,m);const hit=index.get(positionKey(c.fen()))?.[0];exact=!!hit;if(hit)found=hit;}
- return {entry:found,exact};
+ const c=new Chess(position.initialFen);
+ let entry=index.get(positionKey(c.fen()))?.[0],matchedAt=entry?0:-1;
+ for(const [i,m] of position.moves.entries()){
+  const hit=index.get(positionKey(uciMove(c,m).after))?.[0];
+  if(hit){entry=hit;matchedAt=i+1;}
+ }
+ const pliesSinceMatch=matchedAt<0?null:position.moves.length-matchedAt;
+ return {entry,exact:pliesSinceMatch===0,pliesSinceMatch};
+}
+export function recognizeOpening(rows:OpeningEntry[],position:PositionHistory){
+ const {entry,exact}=lastOpeningMatch(rows,position);
+ return {entry,exact};
 }
 export const openingPlans:[RegExp,string,string][]=[
  [/Italian|Giuoco|Two Knights/i,'italian','White develops toward f7 and prepares central play. Black develops, protects e5, and looks for a well-timed …d5.'],

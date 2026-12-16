@@ -21,6 +21,7 @@ export function validateBackup(input:unknown):AppData {
  const legacy=input as AppData & {version:number};assert(legacy&&[1,2,3].includes(legacy.version),'This is not a supported Chessmate backup (version 1, 2, or 3).');
  const d:AppData=structuredClone({...legacy,version:3,settings:{...legacy.settings,coach:legacy.settings?.coach??{...defaultCoach}},explorations:legacy.explorations??[],activeExplorationId:legacy.activeExplorationId??null,training:legacy.training??null,trainingRound:legacy.trainingRound??0,reviews:legacy.reviews??[]});
  assert(d.settings&&['w','b'].includes(d.settings.color)&&['Gentle','Steady','Challenging'].includes(d.settings.difficulty)&&typeof d.settings.flipped==='boolean','Invalid settings.');
+ assert(d.settings.showOpeningTracker===undefined||typeof d.settings.showOpeningTracker==='boolean','Invalid opening tracker setting.');
  assert(Array.isArray(d.games)&&Array.isArray(d.practice)&&d.games.length<=10000&&d.practice.length<=50000,'Invalid backup records.');
  for(const g of [d.current,...d.games]){assert(g&&typeof g.id==='string'&&Array.isArray(g.moves)&&g.moves.length<=2000&&['w','b'].includes(g.player)&&['Gentle','Steady','Challenging'].includes(g.difficulty)&&typeof g.pending==='boolean'&&validDate(g.created)&&validDate(g.updated)&&Array.isArray(g.moments),'Invalid game record.');replay(g);g.moments.forEach(validateMoment);}
  d.practice.forEach(validatePractice);

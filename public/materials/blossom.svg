@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><g id="petal"><path d="M0 0Q-18-12-7-25L0-21L6-25Q16-14 0 0" fill="#ffd8d0"/></g>
+<g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3" fill="#ffcc88"/></g></defs>
+<path d="M121 91Q104 87 98 75T78 62M112 87Q98 85 90 88" fill="none" stroke="#ffc592" stroke-width="1.4"/>
+<use href="#bloom" transform="translate(104 78) scale(.56)"/><use href="#bloom" transform="translate(87 88) rotate(28) scale(.32)"/><use href="#bloom" transform="translate(77 61) scale(.24)"/>
+<use href="#petal" transform="translate(19 40) rotate(65) scale(.45)"/><use href="#petal" transform="translate(46 22) rotate(130) scale(.28)"/>
+</svg>

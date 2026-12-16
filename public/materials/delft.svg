@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#e0efff" stroke-width="1">
+<defs><g id="leaf" opacity=".5"><path d="M4 26Q5 5 26 4M7 18Q22 15 19 7M18 7Q9 10 7 18M5 13Q17 4 9 4T5 13"/><path d="M5 5L21 21M11 16Q10 24 4 24M16 11Q24 10 24 4"/><circle cx="24" cy="24" r="1.6" fill="#f3f3de"/></g></defs>
+<use href="#leaf"/><use href="#leaf" transform="rotate(90 50 50)"/><use href="#leaf" transform="rotate(180 50 50)"/><use href="#leaf" transform="rotate(270 50 50)"/>
+</svg>
