@@ -1,5 +1,13 @@
 # Verification — 2026-12-16
 
+## Chessmate 1.13.0 — quick replay
+
+- Production build and TypeScript checks passed. All 377 unit tests and 83 Edge scenarios passed on Windows.
+- Replayed the ten turns from 11.b4 to 15…Qxd2+ on a saved position. Confirmed exact positions, automatic advance, switching lines, keyboard steps, the legal 16.Kxd2 recapture, Escape and unchanged stored game state. Replaying a saved line made no engine requests.
+- Tested live Black move analysis at 390px, 3D replay, individual notation jumps, transitions into exploration and candidate playback. Tests also cover pinned recaptures, castling, en passant, promotion, checkmate, invalid moves and repetition using prior history.
+- Inspected the replay at desktop and phone sizes. Checked horizontal fit from 320px to 1920px, including a 760 × 390 landscape view. Small portrait screens may need vertical scrolling to reach the summary.
+- The local origin, storage schema and separate launchers are unchanged. Actual macOS and M4 execution remains unverified.
+
 ## Chessmate 1.12.0 — piece sets and live opening names
 
 - Production build, 369 unit tests across 17 files, and 79 Edge scenarios passed. The full browser rerun includes keyboard promotion after cancellation, automatic play, the opening lab, interrupted analysis, practice, review, backup restoration, and offline reopen.

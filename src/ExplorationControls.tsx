@@ -1,10 +1,11 @@
+import {candidates,WatchButton,type Watch} from './QuickReplay';
 import {useState} from 'react';
 import {branchOf,studyPosition} from './exploration';
 import {lineSan,replay,scoreLabel} from './chess';
 import {explainMove} from './coach';
 import type {Analysis,Exploration} from './types';
 
-export default function ExplorationControls({study,onChange,onReply,onCompare,comparison,busy,onLine,onApply,onPractice,canApply}:{study:Exploration;onChange:(s:Exploration)=>void;onReply:()=>void;onCompare:(moves:string[])=>void;comparison:Analysis|null;busy:boolean;onLine:(pv:string[],label:string)=>void;onApply:()=>void;onPractice:()=>void;canApply:boolean}){
+export default function ExplorationControls({onWatch,study,onChange,onReply,onCompare,comparison,busy,onLine,onApply,onPractice,canApply}:{onWatch:Watch;study:Exploration;onChange:(s:Exploration)=>void;onReply:()=>void;onCompare:(moves:string[])=>void;comparison:Analysis|null;busy:boolean;onLine:(pv:string[],label:string)=>void;onApply:()=>void;onPractice:()=>void;canApply:boolean}){
  const branch=branchOf(study),root=replay(study.root),board=replay(studyPosition(study));
  const navigate=(step:number)=>onChange({...study,step});
  return <div className="exploration-player">
@@ -13,7 +14,7 @@ export default function ExplorationControls({study,onChange,onReply,onCompare,co
  <div className="button-row"><button disabled={busy||board.isGameOver()} onClick={onReply}>Computer reply once</button><button disabled={busy||board.isGameOver()} onClick={onPractice}>Practice this position</button>{canApply&&<button className="primary" onClick={onApply}>Use this move</button>}</div>
  <p className="line-caption">{study.step} / {branch.moves.length} half-moves · Play either side. Step back and choose a different move to keep another alternative.</p>
  {board.isGameOver()?<p role="status">This exploration position has ended. Step back to try another line.</p>:<CompareChoices key={board.fen()} study={study} busy={busy} onCompare={onCompare}/>}
- {comparison&&comparison.fen===board.fen()&&<div className="exploration-comparisons"><p className="muted">Same position, full-strength coach. Possible lines, not predictions.</p>{comparison.lines.map(l=><div className="candidate" key={l.move}><div><strong>{lineSan(board.fen(),[l.move])[0]}</strong><span>{scoreLabel(l,board.turn())}</span></div><p>{explainMove(board.fen(),l.move)[0].text}</p><p>{lineSan(board.fen(),l.pv).join(' ')}</p><button onClick={()=>onLine(l.pv,'Compared line')}>Play through this line →</button><small>Depth {l.depth}</small></div>)}</div>}
+ {comparison&&comparison.fen===board.fen()&&<div className="exploration-comparisons"><p className="muted">Same position, full-strength coach. Possible lines, not predictions.</p>{comparison.lines.map((l,i)=><div className="candidate" key={l.move}><div><strong>{lineSan(board.fen(),[l.move])[0]}</strong><span>{scoreLabel(l,board.turn())}</span></div><p>{explainMove(board.fen(),l.move)[0].text}</p><p>{lineSan(board.fen(),l.pv).join(' ')}</p><WatchButton onClick={()=>onWatch(candidates(studyPosition(study),comparison.lines,i))}>Watch line</WatchButton> <button onClick={()=>onLine(l.pv,'Compared line')}>Play through this line →</button><small>Depth {l.depth}</small></div>)}</div>}
  </div>;
 }
 function CompareChoices({study,busy,onCompare}:{study:Exploration;busy:boolean;onCompare:(moves:string[])=>void}){

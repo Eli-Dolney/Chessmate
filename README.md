@@ -2,6 +2,18 @@
 
 Your free, local chess companion — a play on **checkmate**. Formerly LTW-Chess. The app, engine, lessons, and progress work without an internet connection after setup.
 
+## New in 1.13.0 — quick replay
+
+When the coach pauses after your move, choose **Watch my line**. The board starts just before your move and plays both sides automatically. **Compare with …** starts the suggested line from the same position. The two buttons inside the replay let you switch back and forth. If the coach picked your move too, there’s only one line to watch.
+
+Each move gets a short caption. Pick **Slow**, **Quick** (one second per turn), or **Fast**. Click a move in the sequence to pause there, or use the left and right arrow keys to step. The summary points out captures and checks. If the last capture can be answered immediately, it gives one legal recapture. These are possible continuations, and a legal recapture can still be a poor choice.
+
+**Back to game** or **Escape** returns to the unchanged decision. **Explore this line** opens a separate study at the step you’re viewing. You can then experiment and explicitly choose an alternative first move. No imagined replies are added to your live game.
+
+The quick replay uses the displayed moves from local analysis, up to 10 individual turns for a coach line. **Why this move?** shows the clickable notation, search depth and practice shortcut. **More coaching tools** opens additional questions. For a longer line, use the existing 5- or 10-move controls in exploration. You’ll also see **Watch line** beside analyzed candidates and revealed game review lines.
+
+Choose **Full coaching** or enable **Customize help → Pause after my moves** to get the move review. **Just play** continues to reply automatically.
+
 ## New in 1.12.0 — ten piece sets and live opening names
 
 Open **Style studio → Pieces** to compare all six pieces in each set. Switch the preview between White and Black. Galaxy pawns have tilted planetary rings, while Carved wood uses broad turned bases and visible grain. Each set has its own drawings for the flat board and sculpted forms for the table. In 3D, try **Player view** or **Overhead** to reset the camera to a familiar angle.

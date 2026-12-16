@@ -1,4 +1,10 @@
 const drawings = {
+  watch:'M6 4v16l13-8Z',
+  pause:'M8 5v14M16 5v14',
+  next:'M9 5l7 7-7 7',
+  previous:'M15 5l-7 7 7 7',
+  back:'M20 12H4m7-7-7 7 7 7',
+  replay:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
   play: 'M4 20h16M6 17h12l-3-6 2-2 1-5h-3v3h-2V4h-2v3H9V4H6l1 5 2 2-3 6ZM9 11h6',
   learn: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14',
   library:'M4 4v16M8 4v16M12 7v13M15 5l5 14M3 17h6',

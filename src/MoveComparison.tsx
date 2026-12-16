@@ -1,3 +1,4 @@
+import {WatchButton,type Watch} from './QuickReplay';
 import {branchOf} from './exploration';
 import {replay,sanFor,lineSan,score,scoreLabel,uciMove} from './chess';
 import {explainMove} from './coach';
@@ -16,7 +17,7 @@ export function comparisonVerdict(analysis:Analysis){
  if(original.mate!==undefined||alternative.mate!==undefined)return gap>0?'The calculated mating outcomes favor the alternative. Follow both lines to inspect the difference.':gap<0?'The calculated mating outcomes favor your original move. Follow both lines before deciding.':'Both searches show a similar mating outcome. Compare the defenses in the lines.';
  return Math.abs(gap)<30?'These searches are close. There is no clear improvement at this depth.':gap>0?`The alternative scores about ${(gap/100).toFixed(2)} pawns better for the moving side in this search.`:`Your original scores about ${(-gap/100).toFixed(2)} pawns better for the moving side in this search.`;
 }
-export default function MoveComparison({study,analysis,busy,onAnalyze,onStart,onLine,onApply,onOriginal,canApply,onGenerate}:{study:Exploration;analysis:Analysis|null;busy:boolean;onAnalyze:()=>void;onStart:()=>void;onLine:(pv:string[],step:number)=>void;onApply:()=>void;onOriginal:()=>void;canApply:boolean;onGenerate:(first:string,moves:5|10)=>void}){
+export default function MoveComparison({onWatch,study,analysis,busy,onAnalyze,onStart,onLine,onApply,onOriginal,canApply,onGenerate}:{onWatch:Watch;study:Exploration;analysis:Analysis|null;busy:boolean;onAnalyze:()=>void;onStart:()=>void;onLine:(pv:string[],step:number)=>void;onApply:()=>void;onOriginal:()=>void;canApply:boolean;onGenerate:(first:string,moves:5|10)=>void}){
  const root=replay(study.root),fen=root.fen(),first=branchOf(study).moves[0],different=!!first&&first!==study.originalMove;
  const alternative=different?first:analysis?.lines[1]?.move??study.branches.find(b=>b.moves[0]&&b.moves[0]!==study.originalMove)?.moves[0];
  return <section className="move-comparison" aria-label="Original move comparison">
@@ -31,6 +32,8 @@ export default function MoveComparison({study,analysis,busy,onAnalyze,onStart,on
    <strong>{i?'Alternative':'Original'} · {sanFor(fen,line.move)}</strong><p>{scoreLabel(line,root.turn())} · depth {line.depth}</p>
    <span className="tag fact">Board fact</span><p>{explainMove(fen,line.move).find(e=>e.kind==='fact')?.text??'This is a legal move. Inspect the continuation to understand its consequences.'}</p>
    {reply&&<><span className="tag calculated">Possible reply</span><p>{sanFor(after.fen(),reply)}: {explainMove(after.fen(),reply).find(e=>e.kind==='fact')?.text??'This reply appears in the calculated line; it is not forced.'}</p></>}
+   <WatchButton onClick={()=>onWatch({position:study.root,selected:i,limit:20,
+     lines:analysis.lines.map((l,index)=>({label:index?'Alternative':'My move',pv:l.pv})),onExplore:onLine})}>Watch line</WatchButton>
    <div className="comparison-line">{lineSan(fen,line.pv,20).map((san,j)=><button key={j} aria-label={`${i?'Alternative':'Original'} line through ${san}, half-move ${j+1}`} onClick={()=>onLine(line.pv,j+1)}>{san}</button>)}</div>
   </article>;})}</div></>}
   <div className="button-row comparison-decision">{canApply&&different&&<button className="primary" onClick={onApply}>Play this alternative</button>}<button onClick={onOriginal}>{canApply?'Keep my original move':'Close comparison'}</button></div>

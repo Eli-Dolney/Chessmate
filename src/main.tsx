@@ -20,3 +20,5 @@ import './dialogs.css';
 
 import './playRoom.css';
 import './collections.css';
+
+import './quickReplay.css';
