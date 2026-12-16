@@ -33,14 +33,14 @@ test('Just play identifies both sides, replays the actual opening and never chan
   await expect(tracker(page)).toContainText("King's Pawn Game");
   await move(page,'c7','c5');
   await expect(tracker(page)).toContainText('Sicilian Defense');
-  await page.getByRole('button',{name:'Return to game'}).click();
+  await page.getByRole('button',{name:'Back to my game'}).click();
   await expect(tracker(page)).toContainText('Two Knights Defense');
   await expect(page.locator('.move-pair button')).toHaveCount(6);
   await expect(page.getByRole('button',{name:'Just play',exact:true})).toHaveAttribute('aria-pressed','true');
   await tracker(page).getByRole('button',{name:/What are both/}).click();
   await tracker(page).getByRole('button',{name:'Explore replies here'}).click();
   await expect(page.getByRole('region',{name:'Opening defense lab'})).toBeVisible();
-  await page.getByRole('button',{name:'Return to game'}).click();
+  await page.getByRole('button',{name:'Back to my game'}).click();
   await expect(page.locator('.coach-card,.assistance-card,.line-coach-card')).toHaveCount(0);
   await page.getByRole('button',{name:'Undo / retry'}).click();
   await expect(tracker(page)).not.toContainText('Two Knights Defense');

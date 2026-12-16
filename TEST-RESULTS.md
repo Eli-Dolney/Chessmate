@@ -1,5 +1,22 @@
 # Verification — 2026-12-16
 
+## Chessmate 1.14.0 — results, reviews, and the Academy
+
+The production build passed using project-local Node 22.23.4 on Windows. The full run passed 408 tests in 23 Vitest files and 92 Edge browser tests against the production loopback server. The app at 127.0.0.1:4173 served the updated bundle.
+
+- Results and navigation checks covered v1–v4 saves, playing a different ending, duplicate restores, a paused live game, replay, and returning to an archived result while another finished game is current.
+- Two simultaneous tabs checked that stale writes offer a recovery backup and reload the saved win. Older tabs from previous releases need a refresh.
+- Local Stockfish 18 checked the first move for all 369 new examples at 525,000 nodes per position. These searches do not prove every branch is optimal.
+- All 21 isolated Windows launcher checks passed. Seven shell syntax checks and 14 mocked Mac launcher scenarios passed. M4 hardware was unavailable.
+
+### Targeted checks on Windows
+
+- 49 tests passed across `academy-practice`, `learning-flow`, and `focused-practice`. They cover saved-idea priority, duplicate saves, backup validation, stale replies, and the spacing schedule after failed and successful bonus attempts.
+- Three isolated Edge Academy scenarios passed. A real local Stockfish reply led to an alternate checkmate after a stalemate retry. The player then earned the shorter mate bonus, reloaded, and resumed guided practice at position four of six. The test observed only local HTTP requests.
+- The other two scenarios checked topic filtering, search, keyboard input, restoring a hint at 390 pixels wide, and returning from a review drill to the same move. The review used a saved comparison for 2. h3.
+- The [Academy catalog](docs/ACADEMY.md) documents the 458 distinct starting boards, how examples are graded, and how to rerun deeper engine checks. A saved continuation is one example. Local Stockfish can choose another reply during practice.
+- These tests use separate browser data. They cannot establish whether an earlier win is still present in an individual player's browser. Checking a real Mac or M4 remains a separate step.
+
 ## Chessmate 1.13.0 — quick replay
 
 - Production build and TypeScript checks passed. All 377 unit tests and 83 Edge scenarios passed on Windows.

@@ -95,6 +95,13 @@ try {
   $taskChild = Get-CimInstance Win32_Process -Filter "ProcessId=$taskChildId"
   if ($taskChild -and $taskChild.ExecutablePath -eq $taskFixtureNode -and $taskChild.CommandLine.Contains($taskFixtureScripts)) { Stop-Process -Id $taskChildId; Wait-Process -Id $taskChildId -Timeout 5 -ErrorAction SilentlyContinue }
  }
- if (Test-Path -LiteralPath $taskFixtureNode) { Remove-Item -LiteralPath $taskFixtureNode }
+ # Windows may hold the test executable briefly after the child exits.
+ for ($attempt = 0; $attempt -lt 10 -and (Test-Path -LiteralPath $taskFixtureNode); $attempt++) {
+  try { Remove-Item -LiteralPath $taskFixtureNode -ErrorAction Stop; break }
+  catch [System.UnauthorizedAccessException], [System.IO.IOException] {
+   if ($attempt -eq 9) { throw }
+   Start-Sleep -Milliseconds 200
+  }
+ }
  Write-Output "Fixture logs retained at: $taskFixture"
 }

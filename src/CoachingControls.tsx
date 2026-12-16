@@ -19,7 +19,7 @@ export default function CoachingControls({prefs,onChange,exploring,showTracker,o
   <div className="coaching-controls-heading"><strong>Play & coaching</strong></div>
   <div className="coaching-presets" role="group" aria-label="Coaching presets">{modes.map(item=><button key={item.id} aria-pressed={mode===item.id} onClick={()=>onChange(coachPreset(prefs,item.id))}>{item.label}</button>)}</div>
   <p className="coaching-mode-summary">{modes.find(item=>item.id===mode)?.summary??`${prefs.pauseAfterMove===false?'Automatic replies':'Pause after each move'}.`}</p>
-  {exploring&&<p className="coaching-exploration-note">Your real game is paused while exploring. Use Return to game to resume it with these settings.</p>}
+  {exploring&&<p className="coaching-exploration-note">Your game is paused. Back to my game keeps your original move and waits for you.</p>}
   <details className="coaching-customize"><summary>Customize help{mode==='custom'?' · Custom':''}</summary>
    <label className="coaching-detail-choice">Explanation length<select aria-label="Explanation length" value={prefs.detail??'detailed'} onChange={e=>onChange({...prefs,detail:e.target.value as 'brief'|'detailed'})}><option value="brief">Short explanations</option><option value="detailed">Longer explanations</option></select></label>
    <div className="coaching-option-grid"><label><input type="checkbox" checked={showTracker} onChange={e=>onTracker(e.target.checked)}/><span>Live opening names</span></label>{options.map(([key,label])=><label key={key}><input type="checkbox" checked={prefs[key]??true} onChange={e=>change(key,e.target.checked)}/><span>{label}</span></label>)}</div>

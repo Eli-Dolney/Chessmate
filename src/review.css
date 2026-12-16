@@ -1,0 +1,137 @@
+.review-page {
+  --review-muted:var(--soft,#55685d);
+  --review-card:var(--surface,#fffef9);
+  --review-active:var(--accent,#315f45);
+  font-size:14px;
+}
+.review-page .review-tools,
+.review-page .review-picker,
+.review-page .review-decision {
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--review-card);
+  padding:clamp(14px,1.25vw,24px);
+}
+.review-page .review-tools {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:20px;
+}
+.review-page .review-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.review-page .review-actions button,
+.review-page .review-timeline button {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  min-height:38px;
+  line-height:1.35;
+  padding:8px 12px;
+}
+.review-page .review-exploring {
+  margin:0 0 12px;
+  color:var(--review-active);
+  font-size:14px;
+}
+.review-page .review-progress {
+  flex:1 1 260px;
+  max-width:650px;
+}
+.review-progress>div {display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.review-page small,
+.review-page .review-progress span,
+.review-page .review-decision .review-caption {
+  font-size:12px;
+  color:var(--review-muted);
+  line-height:1.5;
+}
+.review-progress progress {
+  display:block;
+  margin:8px 0 4px;
+  width:100%;
+  height:6px;
+  border:none;
+  accent-color:var(--review-active);
+  border-radius:5px;
+  background:var(--border);
+  overflow:hidden;
+}
+.review-progress progress::-webkit-progress-bar{background:transparent}
+.review-progress progress::-webkit-progress-value{background:var(--review-active)}
+.review-page .review-picker {margin-bottom:14px}
+.review-picker .review-actions {margin-bottom:12px}
+.review-picker .review-actions button {flex:1 1 auto}
+.review-page .review-choices {margin:0;gap:8px}
+.review-page .review-choices button {
+  display:grid;
+  gap:4px;
+  text-align:left;
+  flex:1 1 90px;
+  padding:12px;
+  min-width:0;
+}
+.review-page .review-picker button[aria-pressed=true] {
+  outline:none;
+  border-color:var(--review-active);
+  color:var(--review-active);
+  box-shadow:inset 0 0 0 1px var(--review-active);
+  background:color-mix(in srgb,var(--review-active) 10%,transparent);
+}
+.review-page .review-timeline {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  margin:0 0 12px;
+  gap:6px;
+}
+.review-page .study-layout>section {min-width:0}
+.review-page .study-layout .review-timeline select {background:var(--surface-strong,#f7f8ef);color:var(--ink,#243b34)}
+.review-page .review-board-label {margin-right:auto}
+.review-page .review-decision h2 {margin:12px 0 6px;font:400 clamp(24px,1.6vw,32px)/1.2 Georgia,serif}
+.review-page .review-decision p {font-size:14px;line-height:1.65;margin:12px 0}
+.review-page .review-decision .candidate {
+  margin:16px 0 8px;
+  padding:14px 0 0;
+  border-top:1px solid var(--border);
+}
+.review-page .review-decision .candidate small {
+  display:block;
+  margin:4px 0 0;
+  float:none;
+}
+.review-page .review-decision details {margin:16px 0}
+.review-page .review-decision summary {cursor:pointer;color:var(--review-active);font-weight:600}
+.review-page .review-key {display:flex;gap:12px;flex-wrap:wrap}
+.review-page .review-key span {font-size:12px}
+.review-key span::before {
+  content:'';
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:#ffc777;
+  box-shadow:inset 0 0 0 1px #0003;
+  border-radius:50%;
+  margin-right:5px;
+}
+.review-key span+span::before {background:#63e6dc}
+.review-page .review-retry {margin-bottom:14px;border-left:3px solid var(--review-active);padding-left:12px}
+@media(min-width:1001px) and (min-height:780px) {
+  .review-page .study-layout>section:first-child {position:sticky;top:72px}
+}
+@media(max-width:650px) {
+  .review-page .review-tools {gap:10px}
+  .review-page .return-dock {gap:4px}
+  .review-page .review-tools .review-actions {width:100%}
+  .review-page .review-tools button {flex:1 1 auto}
+  .review-page .review-actions button, .review-page .return-dock button {font-size:12px;padding:7px 10px}
+  .review-page .review-choices button {flex-basis:74px;padding:8px}
+  .review-page .review-choices small {font-size:11px}
+}

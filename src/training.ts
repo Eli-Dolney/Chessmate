@@ -2,6 +2,7 @@ import {Chess} from 'chess.js';
 import {exercises,modules} from './lessons';
 import {lineSan,positionKey,sanFor} from './chess';
 import {isDue,schedule} from './storage';
+import {gameInsights,type Finding} from './records';
 import type {AppData,LearningMoment,LearningTopic,LessonExercise,PracticeRecord,TrainingSession} from './types';
 
 export const moduleTopics:Record<string,LearningTopic>={italian:'opening',caro:'opening',qgd:'opening',ruy:'opening',scotch:'opening',sicilian:'opening',french:'opening',scandinavian:'opening',london:'opening',qga:'opening',slav:'opening',kingsindian:'opening',threats:'tactics','forks-pins':'tactics',calculation:'tactics',activity:'strategy','pawn-king':'strategy',endgames:'endgame','check-responses':'tactics','mate-one':'tactics','promotion-lab':'endgame'};
@@ -24,6 +25,27 @@ export function buildFocusedTraining(data:AppData,focus:string,now=new Date()):T
 export const practiceKey=(r:PracticeRecord)=>r.exerciseId?`lesson:${r.exerciseId}`:`position:${positionKey(r.moment!.fen)}:${r.moment!.best}`;
 export function momentRecord(moment:LearningMoment):PracticeRecord{return {id:`moment:${moment.id}`,moment,stage:0,due:new Date().toISOString(),lastSession:'',missed:false,attempts:0};}
 export function addPractice(records:PracticeRecord[],record:PracticeRecord){return records.some(r=>practiceKey(r)===practiceKey(record))?records:[...records,record];}
+export function consumeSave(data:AppData,record:PracticeRecord):AppData{
+ const key=practiceKey(record), a=data.academy;
+ if(!a?.saved.includes(key))return data;
+ return {...data,academy:{...a,saved:a.saved.filter(k=>k!==key)}};
+}
+
+// Repeated analyses and different instances of the same theme in one game
+// cannot create a recurring recommendation by themselves.
+export function recurringIdeas(findings:Finding[]):PracticeRecord[]{
+ const themes=new Map<string,Map<string,LearningMoment>>();
+ for(const {insight,game,moment} of findings){
+  if(insight.outcome!=='miss'&&insight.outcome!=='opportunity')continue;
+  const games=themes.get(insight.tag)??new Map<string,LearningMoment>();
+  const old=games.get(game.id);
+  if(!old||moment.loss>old.loss)games.set(game.id,moment);
+  themes.set(insight.tag,games);
+ }
+ const buckets=[...themes.values()].filter(g=>g.size>=2).sort((a,b)=>b.size-a.size)
+  .map(g=>[...g.values()].sort((a,b)=>b.loss-a.loss));
+ return [...buckets.map(b=>b[0]),...buckets.flatMap(b=>b.slice(1))].map(m=>momentRecord(m));
+}
 export function exerciseFor(record:PracticeRecord):LessonExercise|undefined{
  if(record.exerciseId)return exercises.find(e=>e.id===record.exerciseId);
  const m=record.moment;if(!m)return;
@@ -33,8 +55,17 @@ export function buildTraining(data:AppData,now=new Date()):TrainingSession{
  const id=crypto.randomUUID(),chosen:PracticeRecord[]=[],seen=new Set<string>();
  const add=(r:PracticeRecord)=>{if(chosen.length>=6||!exerciseFor(r)||seen.has(practiceKey(r)))return false;seen.add(practiceKey(r));chosen.push(structuredClone(r));return true;};
  const take=(rs:PracticeRecord[],n:number)=>{let count=0;for(const r of rs)if(add(r)&&++count>=n)break;};
- const due=data.practice.filter(r=>isDue(r,id,now)).sort((a,b)=>a.due.localeCompare(b.due));take(due,2);
- const own=[...data.practice.filter(r=>r.moment),...[data.current,...data.games].flatMap(g=>g.moments).sort((a,b)=>b.loss-a.loss).map(momentRecord)];take(own,2);
+ const records=new Map(data.practice.map(r=>[practiceKey(r),r]));
+ const queued=data.academy?.saved??[];
+ const priority=new Set(queued);
+ const due=data.practice.filter(r=>!priority.has(practiceKey(r))&&isDue(r,id,now)).sort((a,b)=>a.due.localeCompare(b.due));take(due,2);
+ const saved=queued.flatMap(key=>{const item=records.get(key);return item?[item]:[];});
+ const previous=[data.current,...data.games].filter(g=>!g.imported&&!g.finish).flatMap(g=>g.moments);
+ const findings=gameInsights(data);
+ const opportunities=findings.filter(f=>f.insight.outcome==='miss'||f.insight.outcome==='opportunity').map(f=>f.moment);
+ const own=[...recurringIdeas(findings),...[...previous,...opportunities].sort((a,b)=>b.loss-a.loss).map(m=>momentRecord(m))]
+   .map(r=>records.get(practiceKey(r))??r).filter(r=>!records.has(practiceKey(r))||isDue(r,id,now));
+ take([...saved,...own],2);
  const topics:LearningTopic[]=['opening','tactics','strategy','endgame'];
  const lessons:PracticeRecord[]=[];
  const buckets=topics.map(t=>exercises.filter(e=>(moduleTopics[e.module]??'opening')===t).sort((a,b)=>{
@@ -46,12 +77,12 @@ export function buildTraining(data:AppData,now=new Date()):TrainingSession{
 }
 export function answerTraining(data:AppData,uci:string):AppData{
  const s=data.training;if(!s||s.study||s.cursor>=s.items.length)return data;
- const item=s.items[s.cursor],e=exerciseFor(item.record);if(!e||item.answer)return data;
+ const item=s.items[s.cursor],e=exerciseFor(item.record);if(!e||item.answer||item.result!=='pending')return data;
  const san=new Chess(e.fen).move(uci).san,correct=e.accepted.includes(san);
  const next={...item,answer:uci,missed:item.missed||!correct,result:correct?(item.missed||item.revealed?'assisted':'solved') as 'assisted'|'solved':'pending' as const};
  const existing=data.practice.find(r=>practiceKey(r)===practiceKey(item.record))??item.record;
  const record=schedule(existing,correct&&!next.missed&&!next.revealed,s.id);
- return {...data,practice:[...data.practice.filter(r=>practiceKey(r)!==practiceKey(record)),record],training:{...s,items:s.items.map((x,i)=>i===s.cursor?{...next,record}:x)}};
+ return consumeSave({...data,practice:[...data.practice.filter(r=>practiceKey(r)!==practiceKey(record)),record],training:{...s,items:s.items.map((x,i)=>i===s.cursor?{...next,record}:x)}},record);
 }
 export function hintTraining(data:AppData):AppData{
  const s=data.training;if(!s||s.cursor>=s.items.length)return data;
@@ -61,5 +92,6 @@ export function hintTraining(data:AppData):AppData{
  const hint=Math.min(3,item.hint+1),revealed=item.revealed||hint===3;
  let practice=data.practice,record=item.record;
  if(hint===3&&!item.revealed){const existing=practice.find(r=>practiceKey(r)===practiceKey(record))??record;record=schedule(existing,false,s.id);practice=[...practice.filter(r=>practiceKey(r)!==practiceKey(record)),record];}
- return {...data,practice,training:{...s,items:s.items.map((x,i)=>i===s.cursor?{...item,record,hint,revealed}:x)}};
+ const changed={...data,practice,training:{...s,items:s.items.map((x,i)=>i===s.cursor?{...item,record,hint,revealed}:x)}};
+ return revealed?consumeSave(changed,record):changed;
 }

@@ -100,7 +100,7 @@ test('watch the saved b4 line through check, replay, step and compare e4 without
   await expect(dialog.locator('[data-square=b2]')).toHaveAttribute('aria-label','b2 White pawn');
   await button(dialog,'My move · b4').click();
   await expect(step).toContainText('b4');
-  await button(dialog,'Back to game').click();
+  await button(dialog,'Back to my game').click();
   await expect(dialog).toHaveCount(0);
   await expectBoard(page,live);
   await expect(page.getByRole('button',{name:/Let the computer reply/})).toBeEnabled();
@@ -148,7 +148,7 @@ test('jump from notation, compare in 3D, then explore only on request',async({pa
   await expect(canvas).toHaveAttribute('data-position',position.fen());
   await expect(button(dialog,'Play')).toBeVisible();
   await dialog.getByLabel('Replay speed').selectOption('550');
-  await button(dialog,'Back to game').click();
+  await button(dialog,'Back to my game').click();
   await button(page,'Compare with e4').click();
   await expect(dialog.locator('[aria-current=step]')).toContainText('e4');
   await button(dialog,'Pause').click();
@@ -159,7 +159,7 @@ test('jump from notation, compare in 3D, then explore only on request',async({pa
   await expect(dialog).toHaveCount(0);
   await expect(page.locator('.explore-banner')).toBeVisible();
   await expect.poll(async()=> (await saved(page)).explorations[0]?.step).toBe(4);
-  await page.getByRole('button',{name:/Return to game/}).click();
+  await page.getByRole('button',{name:/Back to my game/}).click();
   await expect(button(page,'Watch my line')).toBeVisible();
   expect((await saved(page)).current).toEqual(data.current);
 });

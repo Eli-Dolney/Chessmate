@@ -2,13 +2,64 @@
 
 Your free, local chess companion — a play on **checkmate**. Formerly LTW-Chess. The app, engine, lessons, and progress work without an internet connection after setup.
 
+[Windows setup](#start-from-github-windows) · [Mac setup](#start-on-your-mac-including-m4) · [Transfer your progress](#move-progress-from-windows-to-mac) · [Academy catalog](docs/ACADEMY.md) · [Tests](TEST-RESULTS.md)
+
+## New in 1.14.0 — learn from your games
+
+### Find a finished game
+
+Open **My Stats → Game history** and select **Results** to see the final board, the result, and your record against that Stockfish level. Choose **Review** to go straight to the moves. For the game you just finished, choose **Review this game** on the results screen.
+
+Your first result counts once. You can undo moves while playing. After a win, loss, or draw, **Undo / retry ending** lets you practice a different finish without changing the original moves or your record. Unfinished games, imported PGNs, and practice stay outside the win, loss, and draw totals.
+
+Chessmate checks completed games in your existing browser save when it opens the new version. A win against Gentle counts if the current game or archive still contains the finished moves. An old finish that was already undone cannot be reconstructed from an incomplete move list.
+
+Refresh any tabs still running the older app before playing. When two updated tabs make changes, the first save wins. The other tab offers **Download recovery backup** for its unsaved changes and **Reload latest** to return to the saved game. Restoring a backup deliberately replaces local progress.
+
+The earliest v1 and v2 saves did not mark imported PGNs. The migration treats an archived White game on Gentle with identical creation and update times, no pending move, and no coaching moments as an import. It stays in the library.
+
+### Review and retry
+
+Opening a review starts Stockfish on any missing decisions for your side. Imported games ask which color to review. **Cancel analysis** keeps the moves already checked. Choose **Resume analysis** or reopen the review to continue. Opening Game Results or My Stats alone starts no review search.
+
+1. **Highlights** shows up to three moments to study. Try a move on the board before opening **Reveal comparison**.
+2. **Watch line** plays a possible continuation. Look for a shorter checkmate or a way to simplify a win, such as exchanging queens to remove a checking threat. A better engine score alone cannot tell you how soon a game will end.
+3. **Review every move** lets you step through both sides or replay the game from your selected move.
+4. **Practice now** starts a short drill with the original position and related exercises. **Back to review** takes you back to that move. **Save for later** gives the idea priority in a future guided session. Extra saves stay queued, and saving twice keeps one copy.
+
+Use **Back to results** for the finished game you reviewed. If you have a live game, **Back to my game** restores it. A move awaiting your approval stays on the board with Stockfish paused. Choose **Let the computer reply** when ready.
+
+### Follow your progress
+
+**My Stats** shows your record, win rate, current and longest winning streaks, and recent results. Filter by difficulty or color. Choose an opening to narrow the game history to that opening. The opening names come from the last recognized board in each game.
+
+Check the number of analyzed decisions before drawing conclusions. **What your games show** links strong moves, missed ideas, and finishing chances to actual positions. A repeated mistake in two different completed games can become a recurring practice theme. Reviewing the same game twice still counts as one game.
+
+### Try the Academy
+
+Open **Opening practice → Browse academy**. Search by name or idea, choose a topic, and switch between **Quick puzzles** and **Playable scenarios**. The Academy has **465 exercises on 458 distinct starting boards**. It retains all 96 original lessons and adds 189 quick puzzles and 180 playable scenarios.
+
+- **Quick puzzles** ask for a particular move or idea. Other moves can still be playable.
+- **Playable scenarios** let you make several decisions as local Stockfish replies. Any route that meets the stated goal counts. You can try for a faster finish without losing credit or changing your next practice date.
+- **Try it.** Search for **Leave no escape**. Give checkmate in two White moves or fewer, then try for the one-move bonus. If you reach stalemate, retry and count the king’s escape squares.
+- **Resume drill** picks up a paused Academy drill. **Resume guided practice** keeps your separate guided queue. **Revisit due** appears when exercises are ready to repeat. The Academy progress section in My Stats counts goals and bonuses separately from your game record.
+
+### Keep your saves
+
+**Back up your progress** exports a version 4 JSON file with games and results, settings, exploration, reviews, practice queues, and Academy progress. Version 1–3 backups migrate when loaded. Keep an older backup if you might go back to a previous release, since older versions cannot read version 4. **Restoring a backup replaces the destination browser’s Chessmate data.**
+
+Use the same browser profile and `http://127.0.0.1:4173/` each time. New installations and existing saves use the same `ltw-chess` IndexedDB database. Your files and progress stay on your device.
+
+<details>
+<summary>Earlier features and release notes, versions 1.3 to 1.13</summary>
+
 ## New in 1.13.0 — quick replay
 
 When the coach pauses after your move, choose **Watch my line**. The board starts just before your move and plays both sides automatically. **Compare with …** starts the suggested line from the same position. The two buttons inside the replay let you switch back and forth. If the coach picked your move too, there’s only one line to watch.
 
 Each move gets a short caption. Pick **Slow**, **Quick** (one second per turn), or **Fast**. Click a move in the sequence to pause there, or use the left and right arrow keys to step. The summary points out captures and checks. If the last capture can be answered immediately, it gives one legal recapture. These are possible continuations, and a legal recapture can still be a poor choice.
 
-**Back to game** or **Escape** returns to the unchanged decision. **Explore this line** opens a separate study at the step you’re viewing. You can then experiment and explicitly choose an alternative first move. No imagined replies are added to your live game.
+**Back to my game** or **Escape** returns to the unchanged decision. **Explore this line** opens a separate study at the step you’re viewing. You can then experiment and explicitly choose an alternative first move. No imagined replies are added to your live game.
 
 The quick replay uses the displayed moves from local analysis, up to 10 individual turns for a coach line. **Why this move?** shows the clickable notation, search depth and practice shortcut. **More coaching tools** opens additional questions. For a longer line, use the existing 5- or 10-move controls in exploration. You’ll also see **Watch line** beside analyzed candidates and revealed game review lines.
 
@@ -22,7 +73,7 @@ Open **Style studio → Pieces** to compare all six pieces in each set. Switch t
 
 In **Just play**, the opening card follows the moves without pausing the game. It identifies named positions using the offline catalog, shows White’s setup and Black’s response, and labels the most recent match when you move beyond it. If a side’s setup has no reliable separate name, the card can show the actual move instead. The three-character ECO code identifies the opening family.
 
-Open **What are both sides setting up?** to read the plans. **Explore replies here** lets you try alternatives, and **Replay this opening** follows the moves you actually played up to the last match. Use **Return to game** to continue. Switch **Customize help → Live opening names** off for a quieter board. This setting is independent of the coaching level.
+Open **What are both sides setting up?** to read the plans. **Explore replies here** lets you try alternatives, and **Replay this opening** follows the moves you actually played up to the last match. Use **Back to my game** to continue. Switch **Customize help → Live opening names** off for a quieter board. This setting is independent of the coaching level.
 
 ## New in 1.11.2 — final polish and reliability pass
 
@@ -48,7 +99,7 @@ Adjust **Light color**, **Lighting brightness**, **Soft shadows**, and **Atmosph
 
 Optional **Gentle rain**, **Fireplace**, and **Space hum** are synthesized on your device. Select a sound or use **Resume ambience** to start; **Pause ambience** stops it. Sound stays off until requested and requires Resume after reopening. Background tabs suspend the sound. The ambient volume control is separate from the existing move-sound checkbox.
 
-Under **Your saved looks**, name and save up to twelve combinations. **Load** restores the complete appearance, including room, materials, pieces, view, lighting, and sound settings; **Delete** removes only that preset. Saved looks travel with your JSON backup. **Reset appearance** restores the original defaults while retaining your saved looks and chess progress. Existing saves migrate without changing their appearance or game history; backup schema 3 and the browser origin stay unchanged.
+Under **Your saved looks**, name and save up to twelve combinations. **Load** restores the complete appearance, including room, materials, pieces, view, lighting, and sound settings; **Delete** removes only that preset. Saved looks travel with your JSON backup. **Reset appearance** restores the original defaults while retaining your saved looks and chess progress. Your appearance and game history stay with your browser profile.
 
 ## New in 1.10 — try defenses from your current position
 
@@ -58,7 +109,7 @@ Search the local reference choices by name, ECO code, or move. Choose a defense 
 
 The move coach opens with longer explanations for both sides. Its opening setup advice follows the actual pawns and pieces, with examples such as c6 supporting d5, central tension, pawn-chain bases, and fianchetto preparation. Checks and concrete capture concerns take priority. Board facts, general setup ideas, catalog reference lines, and calculated options are labeled separately; none claims to know an opponent's intentions. The existing explanation toggles remain available.
 
-Your real game stays paused during the lab. **Return to game** resumes it with your current play/coaching settings. **Use this move** is available only when the lab began at your current live decision; it applies just the first tested move. Exploring a different opponent reply never rewrites the game. Lab branches and cursor survive reopening and JSON backup restoration; older studies and version 3 backups remain compatible.
+Your real game stays paused during the lab. **Back to my game** restores the original position and any pending feedback. **Use this move** is available only when the lab began at your current live decision; it applies just the first tested move. Exploring a different opponent reply never rewrites the game. Lab branches and cursor survive reopening and JSON backup restoration; older studies and version 3 backups remain compatible.
 
 The pinned CC0 opening catalog now also supplies a locally generated index of **5,579 positions and 8,192 legal next-move references**, recognizing transpositions by board state. The lazy-loaded index requires no online service and contains no popularity or win-rate claims. `npm run build:openings` regenerates both catalog files; `npm run build:opening-choices` rebuilds only this index. Existing glass boards, pieces, launchers, and browser origin are unchanged.
 
@@ -72,7 +123,7 @@ Use **Play & coaching** above the board at any point, including halfway through 
 
 Open **Customize help** to choose short or longer explanations and independently select opening help, threats, position plans, suggested moves, capture inspection, move commentary, and pausing after your moves. **Your move coach** can explain the live game as well as exploration lines. Its **Longer explanations** checkbox uses the same saved preference: short mode shows the main change and possible purpose; longer mode adds both sides' possible plans and saved-line context where available.
 
-Changing help keeps your game and move history. During exploration or a lesson the live game stays paused; use **Return to game** to resume it with the new settings. Automatic reply modes skip the per-move coaching search; **Analyze game** in review can fill missing analysis later. Preferences survive reopening and JSON backups. Existing saves retain their previous coaching behavior, and backup schema 3, browser origin, local engine, and separate Windows/Mac launchers are unchanged.
+Changing help keeps your game and move history. During exploration or a lesson the live game stays paused. Use **Back to my game** to return to the original move. A pending decision waits for you. Automatic reply modes skip the per-move coaching search. Opening review starts the remaining analysis. Preferences survive reopening and JSON backups.
 
 ## New in 1.8 — a coach for every move in the line
 
@@ -96,7 +147,7 @@ Choose **3D · Table view** above the board for a locally rendered scene with sc
 
 After a pending move, choose **Try a different move** (or **Compare with…**). Your original is retained as a saved branch. Play an alternative, then select **Explain the difference** in the coach panel for two local searches with full position history. **Show both move arrows** returns to the decision position: gold is your original and aqua is the alternative. Click moves in either calculated line to inspect the position and a pink possible reply arrow. Scores are approximate; close searches are not called a clear improvement.
 
-**Play this alternative** applies only the selected branch's first move through normal coaching. **Keep my original move** returns to the untouched pending game. Hypothetical replies never become actual game moves. Branches and the original reference survive reopening and JSON backup; comparison analysis can be requested again. Historical exploration cannot rewrite the game. Backup schema remains version 3, with optional fields compatible with existing saves.
+**Play this alternative** applies only the selected branch's first move through normal coaching. **Keep my original move** returns to the untouched pending game. Hypothetical replies never become actual game moves. Branches and the original reference survive reopening and JSON backup; comparison analysis can be requested again. Historical exploration cannot rewrite the game. These studies travel with JSON backups.
 
 ## New in 1.5 — more room, more purposeful practice
 
@@ -104,13 +155,13 @@ The play area now uses the available desktop width. On wide screens, the board g
 
 In **Opening practice → Practice with a purpose**, choose one of twelve openings for a focused session, or choose **Defend your king**, **Find a tactic**, **Finish the attack**, **Build a better position**, **Convert the endgame**, or **Defend against traps**. Sessions contain up to six positions from your chosen focus, with due reviews first and less-practiced positions next. Hints, retry, exploration, saved progress, and spaced repetition work just as in balanced sessions. A visible replacement warning appears if another session is paused; recorded results stay saved.
 
-There are now **96 authored exercises across 21 modules**. Twelve new positions cover check responses, mate in one, and promotion decisions for both colors. The previous opening lessons and exercise IDs are preserved. Existing backups migrate as before; the optional session label is included in version 3 backups.
+The original library contains **96 authored exercises across 21 modules**. Twelve new positions cover check responses, mate in one, and promotion decisions for both colors. The previous opening lessons and exercise IDs are preserved. Existing backups migrate as before; the optional session label is included in version 3 backups.
 
 ## New in 1.4 — a room of your own
 
 Style studio now has eight boards and six piece sets, with a large live preview. New boards: **Ember**, **Deep Sea**, **Walnut**, and **Neon**. New pieces: **Porcelain** (distinct sculpted shapes), **Gilded**, and **Neon**. All artwork and materials are original SVG/CSS and work offline.
 
-Changing boards now keeps your chosen pieces. Use **Use matching pieces** for the board's recommended pairing, or mix freely. **Reset appearance** restores Nebula/Galaxy, smooth moves on, and sounds off. Saved games and learning progress are unaffected. Existing appearance settings and backups remain supported; backup schema stays version 3.
+Changing boards now keeps your chosen pieces. Use **Use matching pieces** for the board's recommended pairing, or mix freely. **Reset appearance** restores Nebula/Galaxy, smooth moves on, and sounds off. Saved games and learning progress are unaffected. Existing appearance settings and backups remain supported.
 
 ## New in 1.3 — understand, practice, review
 
@@ -118,9 +169,11 @@ Changing boards now keeps your chosen pieces. Use **Use matching pieces** for th
 - **Check this capture** lets you choose a legal capture and inspect a full-strength local engine reply without playing it. Explore this capture opens a separate branch. Suggested moves still require an explicit reveal unless you previously enabled them.
 - **Opening practice → Start guided practice** builds a six-position session: two due reviews, two positions from your games, and two authored lessons, filling gaps with due items and new lessons. Authored topics rotate through openings, tactics, strategy, and endgames. Sessions, answers, hints, and exploration branches save automatically. Use Resume guided practice after reopening.
 - Missed or answer-revealed guided positions return next session even if you solve them afterward. Successful positions use the existing 1, 3, 7, and 14-day spacing. Skipping alone does not change a schedule. The first two hints offer ideas; the third reveals the move.
-- **Your library → Review** opens a separate game review; it never replaces your live game. Imported games ask which color to review. Analyze game calculates missing positions and saves each completed result. Cancel or leave and resume later. Up to three distinct moments are ranked by evaluation loss; retry before revealing the comparison, explore either line, or save the position for practice. Matching positions are saved only once. Recorded reviews use full history and approximately one second per search; scores are approximate, not human accuracy ratings.
+- **Your library → Review** opens a separate game review; it never replaces your live game. Imported games ask which color to review. Opening review calculates missing positions and saves each completed comparison. Cancel or leave and resume later. Up to three distinct moments are ranked by evaluation loss; retry before revealing the comparison, explore either line, or save the position for practice. Matching positions are saved only once. Recorded reviews use full history and approximately one second per search; scores are approximate, not human accuracy ratings.
 
-Backups now use **version 3** and include guided sessions and review analysis. Versions 1 and 2 migrate automatically, retaining games, styles, practice, and exploration. Older application versions cannot restore version 3 backups. The browser address and internal database name are unchanged.
+Chessmate 1.3 introduced **version 3** backups with guided sessions and review analysis. Versions 1 and 2 migrate automatically, retaining games, styles, practice, and exploration. Older application versions cannot restore version 3 backups. The browser address and internal database name are unchanged.
+
+</details>
 
 ## Start on your Mac (including M4)
 
@@ -154,7 +207,10 @@ In Windows Chessmate, choose **Back up your progress**. Transfer that JSON file 
 2. Double-click **Setup Chessmate.cmd** once. It downloads a verified, project-local Node 22 runtime, installs dependencies, and builds the app. Internet is needed for this setup.
 3. Double-click **Launch Chessmate.cmd**. Play at **http://127.0.0.1:4173/** in the same browser each time. No internet, login, subscription, or paid API is needed after setup.
 
-The app includes click/drag chess, local Stockfish coaching, saved exploration branches, opponent-threat explanations, hints, opening recognition, 96 exercises, spaced practice, PGN import/export, and JSON backups. Choose glass boards and galaxy pieces in the Style studio.
+4. Double-click **Stop Chessmate.cmd** to stop the background server when you are finished. Closing the browser leaves the server running.
+
+<details>
+<summary>Earlier features and release notes, versions 1.1 to 1.2.1</summary>
 
 ## Chessmate 1.2.1
 
@@ -168,25 +224,27 @@ The Git repository contains source, local engine assets, lesson content, tests, 
 
 - **Computer reply once** makes one move at your selected opponent difficulty. You decide when to request another reply.
 - **Compare alternatives from here** lets you select up to three legal moves, including your saved alternatives. Each receives a full-strength local search. Open a possible line to try its replies; scores are from White's perspective and are not guaranteed outcomes.
-- **Return to game** restores your unchanged game, including a move awaiting your approval. **Use this move** is available only at your current decision: it applies the first move of your selected alternative through normal coaching. Historical exploration cannot rewrite the game.
+- **Back to my game** restores your unchanged game, including a move awaiting your approval. **Use this move** is available only at your current decision: it applies the first move of your selected alternative through normal coaching. Historical exploration cannot rewrite the game.
 - **Practice this position** saves an engine-backed candidate to your practice queue. The saved move is a candidate to study, not a claim that every other move is wrong.
 - **Coach assistance** expands above the coach. Toggle opponent threats, opening ideas, position plans, and suggested moves independently. Ideas appear before answers by default. **Reveal suggested moves** enables calculated candidates and board arrows. Coaching follows the visible board and always uses full strength, independently of opponent difficulty.
 - **Opening practice** now includes 12 opening modules, six foundation modules, and three situation modules: 96 authored exercises in total. Filter by Openings or Chess foundations. The searchable offline explorer contains 3,865 named reference lines, with transposition recognition and no invented win-rate statistics.
 
 Opening modules: Italian, Caro-Kann, Queen's Gambit Declined, Ruy Lopez, Scotch, Sicilian, French, Scandinavian, London, Queen's Gambit Accepted, Slav, and King's Indian. Foundations cover threats, forks/pins, safe captures, piece activity, pawn breaks/king safety, and basic endgames. The original 24 exercise IDs and practice history are preserved.
 
-Version 1 backups migrate automatically to version 2 while retaining games, appearance, and practice records. Use a new version 2 backup with this release or later; older application versions cannot read its exploration records. Engine restart preserves the exploration board. Board moves remain available during analysis; moving or navigating cancels outdated results.
+Version 2 backups introduced saved explorations. Chessmate 1.14 can import them. Engine restart preserves the exploration board. Board moves remain available during analysis; moving or navigating cancels outdated results.
 
 ## New in 1.1 — your own chess atmosphere
 
-Open **Style studio** at the top right to choose Nebula Glass, Aurora Glass, Obsidian, or the original Classic board. Choose Galaxy, Crystal, or Classic pieces independently. The new default is Nebula Glass with Galaxy pieces. Preferences save automatically; older saves and backups receive appearance defaults without changing games or practice records.
+Open **Style studio** at the top right to choose Nebula Glass, Aurora Glass, Obsidian, or the original Classic board. Choose Galaxy, Crystal, or Classic pieces independently. The new default is Nebula Glass with Galaxy pieces. Preferences save automatically. Older saves and backups receive appearance defaults without changing games or practice records.
 
 - **Draw arrows:** right-drag between two squares. Right-click a square to circle it. Draw the same marking again to remove it. On a touchscreen, enable **Draw arrows**, then drag or tap. Turn drawing off to move pieces. **Clear markings** removes drawings; changing position clears them automatically.
 - **Visual hints:** hint two highlights a piece to investigate; hint three adds an arrow for the suggested move. Coaching facts with board locations have a **Show on board** button.
-- **Explore at your pace:** use **Play line / Pause line** to watch a variation, or click its move chips to jump around. **Return to game** returns to your untouched game.
+- **Explore at your pace:** use **Play line / Pause line** to watch a variation, or click its move chips to jump around. **Back to my game** returns to your untouched game.
 - **Smooth moves and sounds:** the style studio includes optional motion and move sounds. Sound is synthesized locally and is off by default. Your device's reduced-motion preference disables animations even if smooth moves is enabled.
 
 All finishes, stars, gradients, pieces, and audio are generated by local SVG/CSS/Web Audio code; there are no image downloads or remote services.
+
+</details>
 
 ## Start
 
@@ -198,11 +256,11 @@ On Windows, double-click **Launch Chessmate.cmd**. It opens http://127.0.0.1:417
 
 - Play either color against Gentle, Steady, or Challenging. These are engine skill settings, not calibrated human ratings. Even Gentle can play strong moves.
 - Move by clicking a piece and destination, or dragging. After your move, inspect the feedback and choose **Let the computer reply**, or **Undo / retry**.
-- Ask for three levels of hints, compare up to three lines, or inspect what changed. Exploring does not change the actual game unless you explicitly choose **Use this move**. Click **Return to game** afterward.
+- Ask for three levels of hints, compare up to three lines, or inspect what changed. Exploring keeps your original move unless you explicitly choose a different first move. Click **Back to my game** to return.
 - The engine's lines are possibilities, not predictions. Scores are approximate and depend on search depth. Board facts and general planning advice are labeled separately.
 - The original three opening modules have eight exercises each; nine additional openings and six foundation modules have four each. Exercises ask for particular plans; a different legal move is not automatically bad.
 - Missed exercises return in a new practice session. Successful exercises return after 1, 3, 7, and 14 days. Use **Start a new practice session** to begin a new session without closing the app.
-- Finished games save up to three review positions. You can also save a feedback position yourself. Starting another game archives the current game in Your library.
+- Open a finished game’s review for up to three highlights and an optional walkthrough of every move. Starting another game archives the current game in **Your library**.
 
 ## Save your work
 

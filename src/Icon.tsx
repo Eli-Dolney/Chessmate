@@ -1,4 +1,5 @@
 const drawings = {
+  stats:'M3 3v18h18M7 16v-4m5 4V6m5 10V9',
   watch:'M6 4v16l13-8Z',
   pause:'M8 5v14M16 5v14',
   next:'M9 5l7 7-7 7',

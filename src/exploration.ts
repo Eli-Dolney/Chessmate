@@ -32,7 +32,7 @@ export function addStudyLine(study:Exploration,pv:string[],label:string):Explora
 }
 export function applicableMove(study:Exploration,game:GameSession):string|undefined{
  const source=study.source,first=branchOf(study).moves[0];
- if(!source||!first||source.gameId!==game.id||game.archived)return;
+ if(!source||!first||source.gameId!==game.id||game.archived||game.finish)return;
  const count=game.moves.length-(game.pending?1:0),prefix=game.moves.slice(0,count);
  if(source.prefix.join(' ')!==prefix.join(' ')||study.root.initialFen!==game.initialFen||study.root.moves.join(' ')!==prefix.join(' '))return;
  const board=replay(study.root);if(board.turn()!==game.player||board.isGameOver())return;

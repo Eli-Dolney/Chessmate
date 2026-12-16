@@ -38,8 +38,8 @@ function notation(step: QuickStep) {
   return step.number+(step.color==='w'?'. ':'… ')+step.san;
 }
 
-export default function QuickReplay({request,flipped,onClose,backTo='game'}:{
-  request:ReplayRequest;flipped:boolean;onClose:()=>void;backTo?:string;
+export default function QuickReplay({request,flipped,onClose,onBackToGame,backTo='game'}:{
+  request:ReplayRequest;flipped:boolean;onClose:()=>void;onBackToGame?:()=>void;backTo?:string;
 }) {
   const appearance=useContext(AppearanceContext);
   const [view,setView]=useState(appearance.view);
@@ -106,7 +106,10 @@ export default function QuickReplay({request,flipped,onClose,backTo='game'}:{
     }}>
       <div className="replay-header">
         <h2><Icon name="watch"/>Quick replay</h2>
-        <button className="replay-back" onClick={onClose}><Icon name="back"/>Back to {backTo}</button>
+        <div className="replay-exits">
+          <button className="replay-back" onClick={onClose}><Icon name="back"/>Back to {backTo}</button>
+          {onBackToGame&&<button className="primary" onClick={onBackToGame}>Back to my game</button>}
+        </div>
       </div>
       {!total?<p>This line has no playable moves from the selected position.</p>:
       <div className="replay-layout">

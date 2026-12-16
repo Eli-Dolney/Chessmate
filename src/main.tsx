@@ -22,3 +22,4 @@ import './playRoom.css';
 import './collections.css';
 
 import './quickReplay.css';
+import './records.css';
