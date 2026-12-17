@@ -2,7 +2,7 @@ param([switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskNode = Join-Path $taskRoot '.runtime\node-v22.23.4-win-x64\node.exe'
-if (!(Test-Path -LiteralPath $taskNode) -or !(Test-Path -LiteralPath (Join-Path $taskRoot 'dist\index.html'))) { throw 'Run Setup Chessmate.cmd once before launching.' }
+if (!(Test-Path -LiteralPath $taskNode) -or !(Test-Path -LiteralPath (Join-Path $taskRoot 'dist\index.html'))) { throw 'Run Setup Chessmate.cmd in Launchers\Windows first.' }
 $taskReady = $false
 try { $taskHealth = Invoke-RestMethod 'http://127.0.0.1:4173/health' -TimeoutSec 2; if ($taskHealth.app -notin @('Chessmate','LTW-Chess')) {throw 'Port occupied'}; $taskReady=$true } catch {}
 if (!$taskReady) {

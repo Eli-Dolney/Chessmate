@@ -1,6 +1,8 @@
 # Open-source components
 
-Chessmate application source, original lesson prose, and original SVG piece artwork are licensed under GPL-3.0-only. The complete GPL text is in LICENSE. This program comes without warranty; see that license for details.
+Chessmate application source, original lesson prose, and original SVG piece artwork are licensed under GPL-3.0-only. The complete GPL text is in [LICENSE](../LICENSE). This program comes without warranty; see that license for details.
+
+File paths below are relative to [the app folder](../app/).
 
 Versions 1.1–1.11 add original procedural galaxy/crystal and material SVG finishes, glass board CSS, procedural room geometry/textures, a marble-vein SVG, annotations, motion, and synthesized move/ambient audio. These are included under the same application license and contain no externally loaded media.
 

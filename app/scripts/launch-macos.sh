@@ -1,6 +1,6 @@
 #!/bin/bash
 source "$(dirname "$0")/macos-common.sh"
-if [ ! -x "$task_node" ] || [ ! -f "$task_root/dist/index.html" ]; then echo 'Run Setup Chessmate.command first.' >&2; exit 1; fi
+if [ ! -x "$task_node" ] || [ ! -f "$task_root/dist/index.html" ]; then echo 'Run Setup Chessmate.command in Launchers/macOS first.' >&2; exit 1; fi
 if ! task_health; then
  if lsof -nP -iTCP:4173 -sTCP:LISTEN >/dev/null 2>&1; then echo 'Port 4173 is occupied by another service. Close that service and try again.' >&2; exit 1; fi
  mkdir -p "$task_runtime"

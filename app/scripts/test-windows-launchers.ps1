@@ -4,7 +4,9 @@ $ErrorActionPreference = 'Stop'
 $taskProject = Split-Path -Parent $PSScriptRoot
 $taskRuntimeNode = Join-Path $taskProject '.runtime\node-v22.23.4-win-x64\node.exe'
 if (!(Test-Path -LiteralPath $taskRuntimeNode)) { throw 'Run Setup Chessmate.cmd before the launcher checks.' }
-$taskFixture = Join-Path $taskProject ('.runtime\launcher audit ' + [guid]::NewGuid().ToString('N'))
+$taskRoot = Join-Path $taskProject ('.runtime\launcher audit ' + [guid]::NewGuid().ToString('N'))
+$taskFixture = Join-Path $taskRoot 'app'
+$taskLaunchers = Join-Path $taskRoot 'Launchers\Windows'
 $taskFixtureScripts = Join-Path $taskFixture 'scripts'
 $taskFixtureRuntime = Join-Path $taskFixture '.runtime'
 $taskFixtureNodeDir = Join-Path $taskFixtureRuntime 'node-v22.23.4-win-x64'
@@ -35,7 +37,19 @@ try {
   [System.Management.Automation.Language.Parser]::ParseFile($taskPath.FullName, [ref]$taskTokens, [ref]$taskParseErrors) | Out-Null
   Assert-Check ($taskParseErrors.Count -eq 0) ('PowerShell syntax failed: ' + $taskPath.Name)
  }
- New-Item -ItemType Directory -Path $taskFixtureScripts, $taskFixtureNodeDir, (Join-Path $taskFixture 'dist') -Force | Out-Null
+ New-Item -ItemType Directory -Path $taskLaunchers, $taskFixtureScripts, $taskFixtureNodeDir, (Join-Path $taskFixture 'dist') -Force | Out-Null
+ # Test each user-facing .cmd without installing packages or opening a browser.
+ # Stub scripts live only in this isolated copy, even for Setup.
+ $taskOriginal = Join-Path (Split-Path -Parent $taskProject) 'Launchers\Windows'
+ foreach ($action in 'Setup','Launch','Stop') {
+  $taskCmd = Join-Path $taskLaunchers "$action Chessmate.cmd"
+  Copy-Item -LiteralPath (Join-Path $taskOriginal "$action Chessmate.cmd") -Destination $taskCmd
+  $taskTarget = Join-Path $taskFixtureScripts ($action.ToLowerInvariant() + '.ps1')
+  $taskStub = 'if ((Get-Location).Path -ne (Split-Path -Parent $PSScriptRoot)) { exit 2 }; Write-Output $PSCommandPath'
+  [IO.File]::WriteAllText($taskTarget, $taskStub)
+  $taskOutput = 'x' | & $taskCmd
+  Assert-Check ($LASTEXITCODE -eq 0 -and $taskOutput -contains $taskTarget) ("Incorrect wrapper path for " + $action)
+ }
  $taskListener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
  $taskListener.Start()
  $taskPort = $taskListener.LocalEndpoint.Port

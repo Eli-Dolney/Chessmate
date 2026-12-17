@@ -11,13 +11,17 @@ if os.name == 'nt':
     bash = r'C:\Program Files\Git\bin\bash.exe'
 
 with tempfile.TemporaryDirectory(prefix='Chessmate launcher tests ') as temp:
-    root = Path(temp)
+    root = Path(temp) / 'app'
+    root.mkdir()
     scripts = root / 'scripts'
     scripts.mkdir()
     for path in project.glob('scripts/*macos*.sh'):
         shutil.copyfile(path, scripts / path.name)
-    for path in project.glob('*.command'):
-        shutil.copyfile(path, root / path.name)
+    launchers = root.parent / 'Launchers/macOS'
+    launchers.mkdir(parents=True)
+    for path in (project.parent / 'Launchers/macOS').glob('*.command'):
+        shutil.copyfile(path, launchers / path.name)
+    assert len(list(launchers.glob('*.command'))) == 3
     mocks = root / 'mock-bin'
     mocks.mkdir()
     def mock(name, body):
@@ -60,8 +64,18 @@ case "$3" in '{"app":"Chessmate","version":1}'|'{"app":"LTW-Chess","version":1}'
         if contains:
             assert contains in result.stdout + result.stderr, (command, result.stdout, result.stderr)
         return result
-    for path in [*scripts.glob('*.sh'), *root.glob('*.command')]:
-        check('bash -n "' + str(path.relative_to(root)).replace('\\', '/') + '"')
+    for path in [*scripts.glob('*.sh'), *launchers.glob('*.command')]:
+        check('bash -n "../' + path.relative_to(root.parent).as_posix() + '"')
+    # Run the real Finder wrappers from an unrelated working directory.
+    npm = runtime / 'npm'
+    npm.write_text('#!/bin/bash\necho "npm $*"\n', encoding='utf-8', newline='\n')
+    npm.chmod(0o755)
+    def wrapper(action):
+        return 'cd /; bash "$1/../Launchers/macOS/' + action + ' Chessmate.command" </dev/null'
+    result = check(wrapper('Setup'), contains='npm run build')
+    assert 'npm ci --include=dev' in result.stdout
+    check(wrapper('Launch'), contains='OPEN http://127.0.0.1:4173/', MOCK_HEALTH='{"app":"Chessmate","version":1}')
+    check(wrapper('Stop'), contains='No server started')
     check('source scripts/macos-common.sh; echo "$task_arch"', contains='arm64')
     check('source scripts/macos-common.sh; echo "$task_arch"', contains='x64', MOCK_ARM='0', MOCK_ARCH='x86_64')
     check('source scripts/macos-common.sh', code=1, contains='Unsupported', MOCK_ARM='0', MOCK_ARCH='mips')
@@ -81,4 +95,4 @@ case "$3" in '{"app":"Chessmate","version":1}'|'{"app":"LTW-Chess","version":1}'
     check('bash scripts/launch-macos.sh', code=1, contains='Run Setup')
     result = check('bash scripts/setup-macos.sh', code=1, contains='Checksum mismatch')
     assert 'UNEXPECTED EXTRACTION' not in result.stdout
-    print('Passed 7 shell syntax checks and 14 mocked Mac launcher scenarios (including paths with spaces).')
+    print('Passed 7 shell syntax checks and 17 mocked Mac launcher scenarios (including paths with spaces).')

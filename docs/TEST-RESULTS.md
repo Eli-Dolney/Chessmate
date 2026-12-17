@@ -1,5 +1,13 @@
 # Verification — 2026-12-16
 
+## Launcher folders
+
+Paths in the historical build notes below are relative to [app](../app/) unless otherwise indicated.
+
+- All 24 isolated Windows launcher checks passed, including the three user-facing commands in a path with spaces. A clean install from an extracted source ZIP downloaded and verified Node, installed dependencies and built the same browser bundle. Launch and Stop were exercised on a separate loopback port with browser opening suppressed.
+- Seven Bash syntax checks and 17 simulated macOS scenarios passed. These include the three Finder entry points, architecture selection, checksum rejection, server health and ownership. Running on actual Mac hardware remains unverified.
+- The reorganized Windows build passed 416 unit tests and three targeted Edge checks covering local engine levels, a saved win, offline play and reopening.
+
 ## Chessmate 1.15.0 — nine practice partners
 
 The Windows build passed with project-local Node 22.23.4. All 416 tests in 24 Vitest files passed. The targeted run passed 44 Edge tests against the built app at 127.0.0.1:4173, covering difficulty, play, coaching, exploration, Academy, records, dialog behavior and offline reopening.
@@ -23,7 +31,7 @@ The production build passed using project-local Node 22.23.4 on Windows. The ful
 - 49 tests passed across `academy-practice`, `learning-flow`, and `focused-practice`. They cover saved-idea priority, duplicate saves, backup validation, stale replies, and the spacing schedule after failed and successful bonus attempts.
 - Three isolated Edge Academy scenarios passed. A real local Stockfish reply led to an alternate checkmate after a stalemate retry. The player then earned the shorter mate bonus, reloaded, and resumed guided practice at position four of six. The test observed only local HTTP requests.
 - The other two scenarios checked topic filtering, search, keyboard input, restoring a hint at 390 pixels wide, and returning from a review drill to the same move. The review used a saved comparison for 2. h3.
-- The [Academy catalog](docs/ACADEMY.md) documents the 458 distinct starting boards, how examples are graded, and how to rerun deeper engine checks. A saved continuation is one example. Local Stockfish can choose another reply during practice.
+- The [Academy catalog](ACADEMY.md) documents the 458 distinct starting boards, how examples are graded, and how to rerun deeper engine checks. A saved continuation is one example. Local Stockfish can choose another reply during practice.
 - These tests use separate browser data. They cannot establish whether an earlier win is still present in an individual player's browser. Checking a real Mac or M4 remains a separate step.
 
 ## Chessmate 1.13.0 — quick replay

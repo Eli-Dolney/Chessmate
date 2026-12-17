@@ -16,7 +16,8 @@ if [ ! -x "$task_node" ]; then
 fi
 export PATH="$task_node_dir/bin:$PATH"
 cd "$task_root"
-"$task_node_dir/bin/npm" ci --no-fund --no-audit
+"$task_node_dir/bin/npm" ci --include=dev --no-fund --no-audit
 "$task_node_dir/bin/npm" run build
-chmod +x "$task_root/Setup Chessmate.command" "$task_root/Launch Chessmate.command" "$task_root/Stop Chessmate.command"
-echo 'Ready! Open Launch Chessmate.command. Internet is no longer needed to play.'
+launchers="$task_root/../Launchers/macOS"
+chmod +x "$launchers/Setup Chessmate.command" "$launchers/Launch Chessmate.command" "$launchers/Stop Chessmate.command"
+echo 'Ready! Open Launch Chessmate.command in Launchers/macOS. Internet is no longer needed to play.'

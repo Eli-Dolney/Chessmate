@@ -1,8 +1,25 @@
 # Chessmate
 
-Your free, local chess companion — a play on **checkmate**. Formerly LTW-Chess. The app, engine, lessons, and progress work without an internet connection after setup.
+Play Stockfish, explore moves with a coach and practice 458 positions. Chessmate runs locally after setup, with no account or subscription.
 
-[Windows setup](#start-from-github-windows) · [Mac setup](#start-on-your-mac-including-m4) · [Transfer your progress](#move-progress-from-windows-to-mac) · [Academy catalog](docs/ACADEMY.md) · [Tests](TEST-RESULTS.md)
+## Get started
+
+[Download the latest ZIP](https://github.com/Eli-Dolney/Chessmate/archive/refs/heads/main.zip) and extract the **whole folder** somewhere you can write to. Keep `Launchers` and `app` together. Open the folder for your computer and run **Setup** once while online.
+
+| Computer | Open this folder | First time | To play | To stop |
+| --- | --- | --- | --- | --- |
+| Windows x64 | [Launchers → Windows](Launchers/Windows/) | Setup Chessmate.cmd | Launch Chessmate.cmd | Stop Chessmate.cmd |
+| Mac, including M4 and Intel | [Launchers → macOS](Launchers/macOS/) | Setup Chessmate.command | Launch Chessmate.command | Stop Chessmate.command |
+
+Launch opens [Chessmate on this computer](http://127.0.0.1:4173/). It works offline. Use **Stop** to shut down the local server after playing. Closing the browser leaves it running.
+
+**Upgrading from a previous version?** Back up your progress and stop the old copy before switching. Run Setup in the updated folder, then Launch. Point any existing shortcut at the new Launch file. Use the same browser and profile to keep your progress.
+
+[Mac setup and Terminal help](#start-on-your-mac-including-m4) · [Windows setup](#start-from-github-windows) · [Move your progress](#move-progress-from-windows-to-mac) · [Academy](docs/ACADEMY.md) · [Tests](docs/TEST-RESULTS.md)
+
+## What stays on your computer
+
+Setup checks the downloaded Node.js archive against its pinned SHA-256 checksum, installs dependencies and builds the app in `app/`. It uses a project-local runtime. During play, the server listens only on `127.0.0.1`. Your browser stores games, settings and progress locally. Other people who download the repository get their own copy of the app. Keep JSON backups and PGNs private unless you want to share them.
 
 ## New in 1.15.0 — choose a practice partner
 
@@ -199,19 +216,19 @@ Chessmate 1.3 introduced **version 3** backups with guided sessions and review a
 
 ## Start on your Mac (including M4)
 
-Use the same source repository: clone it or download and extract the source ZIP into a normal writable folder. The Windows portable package includes a Windows runtime; the Mac setup downloads its own runtime and rebuilds for your Mac.
+Open **Launchers → macOS** in the extracted folder. Use the Mac launchers on Apple Silicon and Intel Macs.
 
 1. Run **Setup Chessmate.command** once while online. It selects Apple Silicon (arm64) or Intel (x64), verifies the official Node 22.23.4 archive checksum, installs project dependencies, and builds Chessmate. It does not change system Node or require Homebrew.
 2. Open **Launch Chessmate.command** to play at **http://127.0.0.1:4173/** in your default browser. Subsequent launches work offline.
 3. Use **Stop Chessmate.command** to stop this copy's background server. Closing the browser does not stop it.
 
-If a downloaded command is not executable, open Terminal, type `cd `, drag the extracted Chessmate folder into the window, and press Return. Then run:
+If a downloaded command is not executable, open Terminal and type `cd ` with a trailing space. Drag the extracted folder containing `app` and `Launchers` into Terminal and press Return. Run the following commands.
 
 ```sh
-bash scripts/setup-macos.sh
-bash scripts/launch-macos.sh
+bash app/scripts/setup-macos.sh
+bash app/scripts/launch-macos.sh
 # Later, to stop:
-bash scripts/stop-macos.sh
+bash app/scripts/stop-macos.sh
 ```
 
 Setup also sets executable permissions on the three `.command` launchers. macOS may ask you to approve downloaded software; review its normal security prompt for this project. These scripts do not remove quarantine flags or disable security settings. The `.cmd` launchers are for Windows; `.command` launchers are for macOS.
@@ -225,10 +242,9 @@ In Windows Chessmate, choose **Back up your progress**. Transfer that JSON file 
 
 ## Start from GitHub (Windows)
 
-1. Clone this repository, or use **Code → Download ZIP** and extract it.
+1. On Windows x64, extract the complete ZIP and open **Launchers → Windows**.
 2. Double-click **Setup Chessmate.cmd** once. It downloads a verified, project-local Node 22 runtime, installs dependencies, and builds the app. Internet is needed for this setup.
 3. Double-click **Launch Chessmate.cmd**. Play at **http://127.0.0.1:4173/** in the same browser each time. No internet, login, subscription, or paid API is needed after setup.
-
 4. Double-click **Stop Chessmate.cmd** to stop the background server when you are finished. Closing the browser leaves the server running.
 
 <details>
@@ -236,9 +252,9 @@ In Windows Chessmate, choose **Back up your progress**. Transfer that JSON file 
 
 ## Chessmate 1.2.1
 
-The app, launchers, and exported filenames now use **Chessmate**. Existing games, styles, lessons, explorations, and older backups continue to work: the browser address and internal `ltw-chess` database name intentionally stay the same. Original launcher filenames remain as compatibility aliases. The `CHESSMATE_PORT` and `CHESSMATE_TEST_URL` overrides accept the old `LTW_` names as fallbacks; the normal launcher always uses port 4173.
+The app, launchers, and exported filenames now use **Chessmate**. Existing games, styles, lessons, explorations, and older backups continue to work: the browser address and internal `ltw-chess` database name intentionally stay the same. The original LTW shortcuts were retired when the launchers moved to `Launchers/`. The `CHESSMATE_PORT` and `CHESSMATE_TEST_URL` overrides accept the old `LTW_` names as fallbacks; the normal launcher always uses port 4173.
 
-The Git repository contains source, local engine assets, lesson content, tests, and license notices. Generated builds, the downloaded Node runtime, dependencies, test/browser profiles, logs, and personal backups are excluded. The source archive for the bundled Stockfish engine is retained in `vendor/`.
+The Git repository contains source, local engine assets, lesson content, tests, and license notices. Generated builds, the downloaded Node runtime, dependencies, test/browser profiles, logs, and personal backups are excluded. The source archive for the bundled Stockfish engine is retained in `app/vendor/`.
 
 ## New in 1.2 — try an idea, understand the reply
 
@@ -268,12 +284,6 @@ All finishes, stars, gradients, pieces, and audio are generated by local SVG/CSS
 
 </details>
 
-## Start
-
-On Windows, double-click **Launch Chessmate.cmd**. It opens http://127.0.0.1:4173 in your default browser. Use the same browser and address each time to keep your saved progress together. The Windows portable copy is already built and includes its own Node runtime. Your system Node is not changed. Mac users use the separate `.command` launchers above.
-
-**Setup Chessmate.cmd** installs dependencies and rebuilds if you change the source or use a fresh source checkout; it needs internet. **Stop Chessmate.cmd** stops this app's background server. Closing a browser tab does not stop the server.
-
 ## Practice
 
 - Play either color against any of nine local Stockfish partners. Try Casual after Gentle or choose Starter for more room to experiment.
@@ -290,13 +300,13 @@ Progress is stored in IndexedDB in your browser. Export a JSON backup from the s
 
 ## Develop and verify
 
-On Windows, use `.runtime/node-v22.23.4-win-x64/node.exe` and put that directory first on PATH when running npm. On Mac, put `.runtime/node-v22.23.4-darwin-arm64/bin` (or `darwin-x64/bin`) first. Commands: `npm run dev`, `npm run build`, `npm test`, and `npm run test:browser` (Edge required). Run `powershell -ExecutionPolicy Bypass -File scripts/test-windows-launchers.ps1` for isolated Windows launcher checks. Run `python scripts/test-macos-launchers.py` for portable mocked launcher checks (Git Bash on Windows). The production launcher uses a small local-only static server rather than the development server.
+Run development commands from the [app folder](app/). On Windows, use `.runtime/node-v22.23.4-win-x64/node.exe` and put that directory first on PATH when running npm. On Mac, put `.runtime/node-v22.23.4-darwin-arm64/bin` (or `darwin-x64/bin`) first. Run `npm run dev`, `npm run build`, `npm test`, and `npm run test:browser` (Edge required). Run `powershell -ExecutionPolicy Bypass -File scripts/test-windows-launchers.ps1` for isolated Windows launcher checks. Run `python scripts/test-macos-launchers.py` for portable mocked launcher checks (Git Bash on Windows). The production launcher uses a small local-only static server rather than the development server.
 
 Implementation: React + TypeScript, chess.js for rules and history, Stockfish.js 18.0.8 lite single-threaded WASM in a worker, IndexedDB for persistence. The coach uses explicit rules and authored lessons, not generated chat. Analysis is serialized; changing positions cancels queued work and destroys the old worker so stale results cannot update a different game.
 
 Known boundaries: no online play, cloud sync, general conversational coach, calibrated human opponent model, or exhaustive opening book. Chess.js's automatic threefold/fifty-move draw behavior is used for this training app. The training engine does not use endgame tablebases. PGN import is one main-line game at a time; comments and side variations are not retained. Browser-local storage is not a substitute for an exported backup.
 
-See `THIRD-PARTY-NOTICES.md`, `LICENSE`, and `TEST-RESULTS.md` for licenses and validation details.
+See the [third-party notices](docs/THIRD-PARTY-NOTICES.md), [license](LICENSE) and [test results](docs/TEST-RESULTS.md).
 
 ## Preview
 

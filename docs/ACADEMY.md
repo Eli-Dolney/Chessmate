@@ -1,7 +1,7 @@
 # Chess Academy catalog
 
 The original 96 exercises cover 89 starting positions. The new catalog in
-[src/data/academy.json](../src/data/academy.json) adds 369 distinct boards.
+[app/src/data/academy.json](../app/src/data/academy.json) adds 369 distinct boards.
 That brings the total to **465 exercises on 458 distinct boards**.
 
 | New material | Quick puzzles | Playable scenarios |
@@ -20,7 +20,7 @@ Opening setups draw on the pinned CC0 Lichess index bundled with Chessmate.
 The remaining situations come from original local Stockfish self-play from
 that index and a composed queen ending. The puzzles use original teaching
 text, including explanations based on the board and sample line. See
-[third-party notices](../THIRD-PARTY-NOTICES.md) for the dataset revision,
+[third-party notices](THIRD-PARTY-NOTICES.md) for the dataset revision,
 engine sources and licenses. The catalog is a static part of the app.
 No player games, accounts, downloads or online searches are needed to use it.
 
@@ -31,7 +31,7 @@ during practice. A bonus gives extra credit for a shorter route.
 
 ## Recheck the catalog
 
-Run these commands from the repository root with the project’s Node 22 on
+Run these commands from the `app` folder with the project’s Node 22 on
 the path after setup.
 
 ~~~sh
