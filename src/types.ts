@@ -1,6 +1,7 @@
 import type { Color } from 'chess.js';
 import type { Appearance,SavedStylePreset } from './appearance';
-export type Difficulty = 'Gentle' | 'Steady' | 'Challenging';
+import type {Difficulty} from './difficulty';
+export type {Difficulty} from './difficulty';
 export interface CoachPreferences { detail?:'brief'|'detailed'; pauseAfterMove?:boolean; captures?:boolean; lineCommentary?:boolean; enabled:boolean; threats:boolean; openings:boolean; plans:boolean; suggestions:boolean }
 export interface Settings { showOpeningTracker?:boolean; stylePresets?:SavedStylePreset[]; color: Color; difficulty: Difficulty; flipped: boolean; appearance:Appearance; coach:CoachPreferences }
 export interface PositionHistory { initialFen:string; moves:string[] }

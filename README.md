@@ -4,6 +4,28 @@ Your free, local chess companion — a play on **checkmate**. Formerly LTW-Chess
 
 [Windows setup](#start-from-github-windows) · [Mac setup](#start-on-your-mac-including-m4) · [Transfer your progress](#move-progress-from-windows-to-mac) · [Academy catalog](docs/ACADEMY.md) · [Tests](TEST-RESULTS.md)
 
+## New in 1.15.0 — choose a practice partner
+
+Open **New game → Practice partner**. Use the arrows to move one step at a time, or pick any level in the list. You'll see your record and a practice idea for that opponent. **Start practicing** confirms the choice and saves your previous game if you made any moves. After a win, you can preview the next opponent from Game Results.
+
+| Level | Partner | Stockfish skill | Time per reply |
+| --- | --- | --- | --- |
+| 1 | Starter | 0, wider move choice | 650 ms |
+| 2 | Gentle (default) | 0 | 650 ms |
+| 3 | Casual | 2 | 650 ms |
+| 4 | Steady | 5 | 650 ms |
+| 5 | Focused | 8 | 650 ms |
+| 6 | Challenging | 12 | 650 ms |
+| 7 | Expert | 15 | 900 ms |
+| 8 | Elite | 18 | 1,300 ms |
+| 9 | Maximum | 20 | 2,000 ms |
+
+Gentle, Steady and Challenging keep their original game settings. Starter gives Stockfish up to 16 candidates to choose from instead of the usual four at reduced skill. This gives it more opportunities to miss a tactic. Even Starter can find strong moves, especially when there are few legal choices.
+
+Stockfish's [skill scale](https://github.com/official-stockfish/Stockfish/blob/sf_18/src/search.h#L172-L197) uses a computer chess benchmark. There is no reliable conversion to your online rating. Your results against one partner over several games are a better guide to when to step up.
+
+Live games, **Computer reply once** in exploration, and playable Academy drills use the current game's partner. Hints, calculated lines and game reviews use full skill at every level. **My Stats** lets you filter by all nine partners. Update your other computer before restoring a backup that includes a new partner.
+
 ## New in 1.14.0 — learn from your games
 
 ### Find a finished game
@@ -254,7 +276,7 @@ On Windows, double-click **Launch Chessmate.cmd**. It opens http://127.0.0.1:417
 
 ## Practice
 
-- Play either color against Gentle, Steady, or Challenging. These are engine skill settings, not calibrated human ratings. Even Gentle can play strong moves.
+- Play either color against any of nine local Stockfish partners. Try Casual after Gentle or choose Starter for more room to experiment.
 - Move by clicking a piece and destination, or dragging. After your move, inspect the feedback and choose **Let the computer reply**, or **Undo / retry**.
 - Ask for three levels of hints, compare up to three lines, or inspect what changed. Exploring keeps your original move unless you explicitly choose a different first move. Click **Back to my game** to return.
 - The engine's lines are possibilities, not predictions. Scores are approximate and depend on search depth. Board facts and general planning advice are labeled separately.

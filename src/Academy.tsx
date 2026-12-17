@@ -111,8 +111,7 @@ function useReply(s:Drill,e:AcademyExercise,shouldReply:boolean,fen:string,{data
     if(!shouldReply)return;
     let current=true;
     const engine=new Engine();
-    const skill={Gentle:2,Steady:9,Challenging:18}[difficulty];
-    engine.analyze(fen,550,1,skill,undefined,{initialFen:e.fen,moves:s.moves})
+    engine.reply(fen,difficulty,{initialFen:e.fen,moves:s.moves})
       .then(analysis=>{
         if(!current||analysis.fen!==fen)return;
         const reply=analysis.bestmove??analysis.lines[0]?.move;

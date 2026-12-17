@@ -4,11 +4,12 @@ import Icon from './Icon';
 import {replay,resultLabel} from './chess';
 import {lastOpeningMatch,useOpenings} from './openings';
 import {finishedGames,recordFor,gameInsights} from './records';
-import type {AppData,GameSession} from './types';
+import type {AppData,GameSession,Difficulty} from './types';
+import {levels,levelLabel} from './difficulty';
 
 interface Props {
   data:AppData; game:GameSession; onReview:()=>void; onStats:()=>void;
-  onRetry:()=>void; onNew:()=>void; onExport:()=>void;
+  onRetry:()=>void; onNew:(level:Difficulty)=>void; onExport:()=>void;
 }
 
 export function GameResults({data,game,onReview,onStats,onRetry,onNew,onExport}:Props){
@@ -18,6 +19,7 @@ export function GameResults({data,game,onReview,onStats,onRetry,onNew,onExport}:
   const opening=useMemo(()=>lastOpeningMatch(rows,game).entry,[rows,game]);
   const last=board.history({verbose:true}).at(-1);
   const result=game.finish?.outcome;
+  const next=result==='win'?levels[levels.indexOf(game.difficulty)+1]:undefined;
   const reviewed=useMemo(()=>gameInsights({...data,current:game,games:[]}).length,[data.reviews,game]);
   const record=recordFor(games.filter(g=>g.difficulty===game.difficulty));
   const overall=recordFor(games);
@@ -33,7 +35,7 @@ export function GameResults({data,game,onReview,onStats,onRetry,onNew,onExport}:
           <div><span className="record-kicker">{game.imported?'Imported game':result==='win'?'You won':result==='loss'?'You lost':result==='draw'?'Draw':'Game complete'}</span>
           <h2>{resultLabel(board)}</h2></div>
         </div>
-        <p>{game.imported?'PGN':game.difficulty+' Stockfish · You played '+(game.player==='w'?'White':'Black')} · {Math.ceil(game.moves.length/2)} {game.moves.length<=2?'move':'moves'}</p>
+        <p>{game.imported?'PGN':game.difficulty+' Stockfish · '+levelLabel(game.difficulty)+' · You played '+(game.player==='w'?'White':'Black')} · {Math.ceil(game.moves.length/2)} {game.moves.length<=2?'move':'moves'}</p>
         {opening&&<p className="opening-name">{opening.name}</p>}
         <button className="primary wide" onClick={onReview}><Icon name="watch"/>Review this game</button>
         <p className="record-note">{reviewed?reviewed+(reviewed===1?' decision':' decisions')+' analyzed. Open highlights or walk through every move.':'Stockfish checks your moves when you open the review. Try a highlight or walk through the whole game.'}</p>
@@ -47,7 +49,8 @@ export function GameResults({data,game,onReview,onStats,onRetry,onNew,onExport}:
       </section>}
       <div className="final-actions">
         {game.moves.length>0&&<button onClick={onRetry}><Icon name="replay"/>Undo / retry ending</button>}
-        <button onClick={onNew}><Icon name="add"/>Play another game</button>
+        <button onClick={()=>onNew(game.difficulty)}><Icon name="add"/>Play another game</button>
+        {next&&<button onClick={()=>onNew(next)}>Try {next}<Icon name="next"/></button>}
         <button onClick={onExport}>Export PGN</button>
       </div>
     </div>

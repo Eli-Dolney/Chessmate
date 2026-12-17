@@ -1,4 +1,5 @@
 import {finishGame,sameHistory} from './records';
+import {isDifficulty} from './difficulty';
 import {validateAcademy} from './academyPractice';
 import { Chess } from 'chess.js';
 import { newGame,replay,uciMove } from './chess';
@@ -60,10 +61,10 @@ function validatePractice(p:PracticeRecord){assert(p&&typeof p.id==='string'&&Nu
 export function validateBackup(input:unknown):AppData {
  const legacy=input as AppData & {version:number};assert(legacy&&[1,2,3,4].includes(legacy.version),'This is not a supported Chessmate backup (version 1, 2, 3, or 4).');
  const d:AppData=structuredClone({...legacy,version:4,settings:{...legacy.settings,coach:legacy.settings?.coach??{...defaultCoach}},explorations:legacy.explorations??[],activeExplorationId:legacy.activeExplorationId??null,training:legacy.training??null,trainingRound:legacy.trainingRound??0,reviews:legacy.reviews??[]});
- assert(d.settings&&['w','b'].includes(d.settings.color)&&['Gentle','Steady','Challenging'].includes(d.settings.difficulty)&&typeof d.settings.flipped==='boolean','Invalid settings.');
+ assert(d.settings&&['w','b'].includes(d.settings.color)&&isDifficulty(d.settings.difficulty)&&typeof d.settings.flipped==='boolean','Invalid settings.');
  assert(d.settings.showOpeningTracker===undefined||typeof d.settings.showOpeningTracker==='boolean','Invalid opening tracker setting.');
  assert(Array.isArray(d.games)&&Array.isArray(d.practice)&&d.games.length<=10000&&d.practice.length<=50000,'Invalid backup records.');
- for(const g of [d.current,...d.games]){assert(g&&typeof g.id==='string'&&Array.isArray(g.moves)&&g.moves.length<=2000&&['w','b'].includes(g.player)&&['Gentle','Steady','Challenging'].includes(g.difficulty)&&typeof g.pending==='boolean'&&validDate(g.created)&&validDate(g.updated)&&Array.isArray(g.moments),'Invalid game record.');assert(g.imported===undefined||typeof g.imported==='boolean','Invalid import flag.');
+ for(const g of [d.current,...d.games]){assert(g&&typeof g.id==='string'&&Array.isArray(g.moves)&&g.moves.length<=2000&&['w','b'].includes(g.player)&&isDifficulty(g.difficulty)&&typeof g.pending==='boolean'&&validDate(g.created)&&validDate(g.updated)&&Array.isArray(g.moments),'Invalid game record.');assert(g.imported===undefined||typeof g.imported==='boolean','Invalid import flag.');
   const board=replay(g);
   // Versions 1–2 archived imported PGNs at creation, without a source flag.
   // A locally played game updates its timestamp as moves are made.

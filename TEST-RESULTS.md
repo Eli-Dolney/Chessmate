@@ -1,5 +1,14 @@
 # Verification — 2026-12-16
 
+## Chessmate 1.15.0 — nine practice partners
+
+The Windows build passed with project-local Node 22.23.4. All 416 tests in 24 Vitest files passed. The targeted run passed 44 Edge tests against the built app at 127.0.0.1:4173, covering difficulty, play, coaching, exploration, Academy, records, dialog behavior and offline reopening.
+
+- The bundled Stockfish worker opened a game on all nine levels and replied in exploration after a reload. A simulated Gentle win offered Casual, canceling kept the original game, and starting Casual left the Gentle win in its own record.
+- The picker was checked at desktop and 390-pixel phone widths. Save validation covered all nine values in preferences, active games and archives. Worker tests checked that coaching resets skill and candidate count after a Starter move.
+- A separate smoke check compared Starter and Gentle in two middlegames. Across 24 short searches per setting per position, Starter returned 11 and 10 distinct moves, while Gentle returned four in each position. The sample measures variation only. No human Elo was established.
+- This pass used Windows. Mac hardware was unavailable.
+
 ## Chessmate 1.14.0 — results, reviews, and the Academy
 
 The production build passed using project-local Node 22.23.4 on Windows. The full run passed 408 tests in 23 Vitest files and 92 Edge browser tests against the production loopback server. The app at 127.0.0.1:4173 served the updated bundle.

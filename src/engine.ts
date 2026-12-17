@@ -1,4 +1,5 @@
-import type { Analysis, CandidateLine, PositionHistory } from './types';
+import type { Analysis, CandidateLine, Difficulty, PositionHistory } from './types';
+import {opponents} from './difficulty';
 export interface WorkerLike { postMessage(message:string):void; terminate():void; onmessage:((event:MessageEvent)=>void)|null; onerror:((event:ErrorEvent)=>void)|null }
 interface Request { fen:string; time:number; multi:number; skill:number; searchMoves?:string[]; history?:PositionHistory; resolve:(a:Analysis)=>void; reject:(e:Error)=>void }
 export class Engine {
@@ -6,6 +7,12 @@ export class Engine {
  private lines=new Map<number,CandidateLine>(); private timer?:ReturnType<typeof setTimeout>; private started=0;
  onStatus:(s:string)=>void=()=>{};
  constructor(private factory:()=>WorkerLike=()=>new Worker('/engine/stockfish-18-lite-single.js')){}
+ // Opponents use the engine's selected bestmove. At reduced skill this can
+ // differ from the top analysis line. Coaching continues to call analyze().
+ reply(fen:string,level:Difficulty,history:PositionHistory){
+  const {time,multi,skill}=opponents[level];
+  return this.analyze(fen,time,multi,skill,undefined,history);
+ }
  analyze(fen:string,time=1000,multi=3,skill=20,searchMoves?:string[],history?:PositionHistory):Promise<Analysis>{return new Promise((resolve,reject)=>{this.queue.push({fen,time,multi,skill,searchMoves,history,resolve,reject});this.pump();});}
  private boot(){
   try{this.onStatus('Loading local engine…');this.worker=this.factory();const worker=this.worker;worker.onmessage=e=>{if(this.worker===worker)this.receive(String(e.data));};worker.onerror=()=>{if(this.worker===worker)this.fail(new Error('The local engine could not start. Try Restart engine.'));};this.timer=setTimeout(()=>this.fail(new Error('Engine initialization timed out. Try Restart engine.')),20000);worker.postMessage('uci');}

@@ -5,8 +5,8 @@ import Icon from './Icon';
 import {finishedGames,gameInsights,groupFindings,recordFor,type CompletedGame,type Finding} from './records';
 import {academyStats} from './academyPractice';
 import type {AppData,Difficulty} from './types';
+import {levels} from './difficulty';
 
-const levels:Difficulty[]=['Gentle','Steady','Challenging'];
 const titles={win:'Win',loss:'Loss',draw:'Draw'};
 const date=(g:CompletedGame)=>new Date(g.finish.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const percent=(n:number|null)=>n===null?'—':n+'%';
@@ -62,6 +62,7 @@ export default function Statistics({data,onReview,onResults,onLearn,onPlay,onPra
   const findings=useMemo(()=>gameInsights(data),[data.games,data.current,data.reviews]);
   const names=useMemo(()=>new Map(all.map(g=>[g.id,lastOpeningMatch(rows,g).entry?.name??'Unclassified'])),[all,rows]);
   const games=all.filter(g=>(level==='all'||g.difficulty===level)&&(color==='all'||g.player===color));
+  const shownLevels=level==='all'?levels.filter(l=>l===data.current.difficulty||games.some(g=>g.difficulty===l)):[level];
   const ids=new Set(games.map(g=>g.id));
   const examples=findings.filter(f=>ids.has(f.game.id));
   const stats=recordFor(games);
@@ -104,7 +105,7 @@ export default function Statistics({data,onReview,onResults,onLearn,onPlay,onPra
     </section>
     {!games.length&&<section className="record-panel record-heading"><div><h2>{all.length?'No games match these filters.':'Your first result starts here.'}</h2><p>Only completed local games against Stockfish count. Retries and imported games stay separate.</p></div><button className="primary" onClick={onPlay}>Go to board</button></section>}
     <div className="record-columns">
-      <Breakdown name="By opponent" rows={levels.map(l=>[l,games.filter(g=>g.difficulty===l)])}/>
+      <Breakdown name="By opponent" rows={shownLevels.map(l=>[l,games.filter(g=>g.difficulty===l)])}/>
       <Breakdown name="By color" rows={['White','Black'].map(c=>[c,games.filter(g=>g.player===c[0].toLowerCase())])}/>
     </div>
     {!!games.length&&<>
